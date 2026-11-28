@@ -1,0 +1,113 @@
+[
+  {
+    "id": "vega-2026-healing",
+    "source": "Vega et al. (Biology Letters) 2026.pdf",
+    "page": 4,
+    "figure": "Figure 2",
+    "doi": "10.1098/rsbl.2026.0177",
+    "full": [
+      68,
+      35,
+      530,
+      384
+    ],
+    "preview": [
+      68,
+      35,
+      530,
+      384
+    ],
+    "credit": "Vega et al. (2026), Biology Letters. Copyright 2026 The Authors. CC BY 4.0.",
+    "reuse": "https://creativecommons.org/licenses/by/4.0/",
+    "source_sha256": "b6afef81a85d1c683bc8562b65ef7a106c67046152fe6a10dd22657e3b6f5252",
+    "render_scale": 3,
+    "outputs": {
+      "preview": {
+        "path": "public/images/results/vega-2026-healing-preview.png",
+        "width": 1386,
+        "height": 1047,
+        "sha256": "f3f8e8c1f2237bff8cc4c3abce4caf9d5cd06d30387de9853cfca18d895d8332"
+      },
+      "full": {
+        "path": "public/images/results/vega-2026-healing-full.png",
+        "width": 1386,
+        "height": 1047,
+        "sha256": "f3f8e8c1f2237bff8cc4c3abce4caf9d5cd06d30387de9853cfca18d895d8332"
+      }
+    }
+  },
+  {
+    "id": "rennick-2022-kelp",
+    "source": "Rennick Difiore et al. (Ecology) 2022.pdf",
+    "page": 8,
+    "figure": "Figure 4; preview shows panel a",
+    "doi": "10.1002/ecy.3673",
+    "full": [
+      88,
+      40,
+      505,
+      253
+    ],
+    "preview": [
+      88,
+      40,
+      299,
+      253
+    ],
+    "credit": "Rennick et al. (2022), Ecology 103:e3673. Copyright 2022 The Ecological Society of America.",
+    "reuse": "https://authors.wiley.com/author-resources/Journal-Authors/licensing-open-access/licensing/licensing-info-faqs.html",
+    "source_sha256": "172a9ca9040635b7eca2bdf874b674be44d34db903eb183e28cc7024080bcd2d",
+    "render_scale": 3,
+    "outputs": {
+      "preview": {
+        "path": "public/images/results/rennick-2022-kelp-preview.png",
+        "width": 633,
+        "height": 639,
+        "sha256": "cde1bfddadfd0478e417511870b50f955acbd4ad2c2b14225b342e72169294c9"
+      },
+      "full": {
+        "path": "public/images/results/rennick-2022-kelp-full.png",
+        "width": 1251,
+        "height": 639,
+        "sha256": "adc8635e802de1deaabaeb88322c0734c8fa81eb4b5f868acaf3802be0fcf43a"
+      }
+    }
+  },
+  {
+    "id": "stier-osenberg-2025-density",
+    "source": "Stier and Osenberg (Ecology Letters) 2025.pdf",
+    "page": 8,
+    "figure": "Figure 1; preview shows panel A",
+    "doi": "10.1111/ele.70262",
+    "full": [
+      44,
+      32,
+      546,
+      579
+    ],
+    "preview": [
+      44,
+      32,
+      298,
+      566
+    ],
+    "credit": "Stier and Osenberg (2025), Ecology Letters 28:e70262. Copyright 2025 John Wiley & Sons Ltd.",
+    "reuse": "https://authors.wiley.com/author-resources/Journal-Authors/licensing-open-access/licensing/licensing-info-faqs.html",
+    "source_sha256": "ddc3cdbfc3aee42576ccbae4ee88147e95f3023997860d430a667812611f7417",
+    "render_scale": 3,
+    "outputs": {
+      "preview": {
+        "path": "public/images/results/stier-osenberg-2025-density-preview.png",
+        "width": 762,
+        "height": 1602,
+        "sha256": "9b4219ad897e1f9af1848f8415dc74ef9b80dcdd12698d88148073e73eb236d6"
+      },
+      "full": {
+        "path": "public/images/results/stier-osenberg-2025-density-full.png",
+        "width": 1506,
+        "height": 1641,
+        "sha256": "014a3bc108eae738120f93633d4ac87688a557cadb42043d3389c72511633d6f"
+      }
+    }
+  }
+]

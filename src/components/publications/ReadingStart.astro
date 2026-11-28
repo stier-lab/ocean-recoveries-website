@@ -2,6 +2,7 @@
 import { publications } from '@data/publications';
 import { posts } from '@data/posts';
 import { enrichPublicationsWithImages } from '@utils/publicationImages';
+import PublishedResults from './PublishedResults.astro';
 
 const papers = enrichPublicationsWithImages(publications, posts);
 const selections = [
@@ -43,6 +44,7 @@ const selections = [
         </article>
       ))}
     </div>
+    <PublishedResults />
     <a class="all-papers" href="#all-publications">Full publication list <span aria-hidden="true">&darr;</span></a>
   </div>
 </section>

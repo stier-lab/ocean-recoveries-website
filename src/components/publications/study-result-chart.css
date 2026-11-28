@@ -1,0 +1,24 @@
+.result-explorer { min-width: 0; width: 100%; color: #293f3b; }
+.result-filters { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.result-explorer label { font-size: 13px; font-weight: 500; min-width: 0; }
+.result-filters label { flex: 1 1 130px; display: grid; gap: 6px; }
+.result-explorer select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 28px 8px 10px; border: 1px solid #8b9d95; border-radius: 4px; background: #fff; color: #293f3b; font: inherit; text-overflow: ellipsis; }
+.result-explorer button { min-height: 44px; padding: 8px 12px; color: #21625b; background: transparent; border: 1px solid #8b9d95; border-radius: 4px; font: inherit; cursor: pointer; }
+.result-key { display: flex; gap: 0 16px; flex-wrap: wrap; border: 0; margin: 14px 0 0; padding: 0; }
+.result-key legend { font-size: 12px; color: #52675e; margin-bottom: 4px; }
+.result-key label { display: flex; gap: 6px; align-items: center; min-height: 44px; cursor: pointer; }
+.result-key input { width: 18px; height: 18px; accent-color: #21625b; }
+.result-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.result-explorer .result-count { margin: 6px 0 0; font-size: 12px; color: #52675e; }
+.result-explorer svg { display: block; overflow: visible; touch-action: pan-y; }
+.result-explorer svg text { fill: #43534c; font: 12px Inter, system-ui, sans-serif; letter-spacing: 0; }
+.result-explorer svg .result-axis-title { font-size: 12px; }
+.result-point { cursor: pointer; }
+.result-point:hover { filter: brightness(.75); }
+.result-picker { display: grid; gap: 6px; }
+.result-readout { margin-top: 12px; padding: 12px 0; min-height: 100px; border-top: 1px solid #c5d1ca; }
+.result-readout strong { font-size: 13px; }
+.result-explorer .result-readout p { color: #43534c; font-size: 13px; line-height: 1.65; margin: 4px 0 0; }
+.result-explorer .result-method { font-size: 12px; line-height: 1.6; margin: 0; color: #52675e; }
+.result-explorer :is(select,button,input,svg):focus-visible { outline: 3px solid #328278; outline-offset: 3px; }
+@media (max-width: 420px) { .result-readout { min-height: 130px; } }

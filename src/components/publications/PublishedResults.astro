@@ -1,0 +1,96 @@
+---
+import { publications } from '@data/publications';
+import manifest from '../../../assets/published-figures/manifest.json';
+import StudyResultChart from './StudyResultChart';
+import vega from '../../data/study-results/vega.json';
+import rennick from '../../data/study-results/rennick.json';
+import stier from '../../data/study-results/stier.json';
+const datasets = { 'vega-2026-healing': { study: 'vega', data: vega }, 'rennick-2022-kelp': { study: 'rennick', data: rennick }, 'stier-osenberg-2025-density': { study: 'stier', data: stier } } as const;
+
+const results = [
+  {
+    id: 'vega-2026-healing', paperId: 'vega-2026-biolett', topic: 'Coral repair', figure: 'Figure 2', citation: 'Vega et al. (2026)',
+    alt: 'Published wound-healing rates for small and large Pocillopora wounds. Blue filled circles show fish-present corals, orange open circles show fish-absent corals. Means are higher with fish in both wound groups; vertical bars show 95 percent confidence intervals.',
+    reading: 'Small points are individual coral fragments. Large points show treatment means, with 95% confidence intervals. Blue filled circles indicate fish present; orange open circles indicate fish absent. The absolute difference between treatments is larger for large wounds.',
+    limit: 'A 21-day aquarium experiment on wounded Pocillopora, not a measure of whole-reef recovery or complete branch regrowth.',
+    copyright: '© 2026 The Authors.', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    excerpt: 'Complete Figure 2; surrounding page text excluded.',
+  },
+  {
+    id: 'rennick-2022-kelp', paperId: '12', topic: 'Kelp persistence', figure: 'Figure 4a', citation: 'Rennick et al. (2022)',
+    alt: 'Published plot of attached kelp biomass versus combined urchin biomass. Green circles and a dash-dot green fitted line represent detrital supply meeting or exceeding estimated consumption. Purple triangles and a solid purple fitted line represent consumption exceeding supply, with much lower kelp biomass.',
+    reading: 'Green circles show records where estimated detrital supply met or exceeded urchin consumption. Purple triangles show consumption exceeding supply. Lines are fitted relationships; shaded bands show 95% confidence intervals. Urchin biomass alone does not separate the two patterns.',
+    limit: 'Field observations paired with experimentally estimated grazing capacity. This is not a controlled field experiment removing drift kelp, or a universal urchin-density threshold.',
+    copyright: '© 2022 The Ecological Society of America.', license: undefined, licenseUrl: undefined,
+    excerpt: 'Panel a excerpt; the full-size figure includes panel b and the original key.',
+  },
+  {
+    id: 'stier-osenberg-2025-density', paperId: 'stier-osenberg-2025-ele', topic: 'Population regulation', figure: 'Figure 1A', citation: 'Stier and Osenberg (2025)',
+    alt: 'Published distribution of density-dependent mortality estimates across fish substudies. Estimates span negative and positive values on an inverse hyperbolic sine transformed vertical axis. Point sizes encode precision.',
+    reading: 'Small points are estimates from different substudies. Positive values indicate mortality increasing with fish density; negative values indicate the opposite. Point sizes reflect precision. The vertical axis uses an inverse hyperbolic sine transformation to show the broad range on both sides of zero.',
+    limit: 'The estimates come from different species, settings, and study methods. This is not one population tracked as its density changed.',
+    copyright: '© 2025 John Wiley & Sons Ltd.', license: undefined, licenseUrl: undefined,
+    excerpt: 'Panel A excerpt; the full-size figure also includes the four example substudies in panels B–E.',
+  },
+].map(result => {
+  const paper = publications.find(paper => paper.id === result.paperId);
+  const source = manifest.find(source => source.id === result.id);
+  if (!paper?.doi || !source) throw new Error(`Missing published figure source: ${result.id}`);
+  return { ...result, paper, source };
+});
+---
+
+<section class="study-results" aria-labelledby="study-results-title">
+  <h3 id="study-results-title">Published results</h3>
+  {results.map(result => (
+    <details class="result-detail" data-result={result.id}>
+      <summary><span>{result.topic}</span><span class="summary-citation">{result.citation} · {result.figure}</span></summary>
+      <div class="result-layout">
+        <figure>
+          <StudyResultChart client:visible {...datasets[result.id as keyof typeof datasets]} />
+          <noscript>
+            <style is:global>.result-layout astro-island { display: none; }</style>
+            <img src={`/images/results/${result.id}-preview.png`} alt={result.alt} width={result.source.outputs.preview.width} height={result.source.outputs.preview.height} loading="lazy" />
+          </noscript>
+          <figcaption>Data redrawn from the study archive; original figure linked for comparison.</figcaption>
+          <a class="figure-link" href={`/images/results/${result.id}-full.png`}>Original published figure</a>
+        </figure>
+        <div class="result-copy">
+          <h4>What the figure shows</h4>
+          <p>{result.reading}</p>
+          <h4>Study limits</h4>
+          <p>{result.limit}</p>
+          <p class="source-credit">
+            <a href={`https://doi.org/${result.paper.doi}`}>{result.citation}, {result.paper.journal}, {result.figure}</a>.
+            {result.copyright} {result.license && <a href={result.licenseUrl}>{result.license}</a>}
+          </p>
+          <p class="source-note">Interactive redraw, not a simulation. Filters do not refit the model. <a href={result.id === 'vega-2026-healing' ? 'https://github.com/haydenvega/damselfish_coral_healing_public/tree/b28ebc1953ab6764fd175f265215f8afa2d4f769' : result.id === 'rennick-2022-kelp' ? 'https://github.com/stier-lab/sbc-2019-rennick-urchin-grazing-detritus/tree/84ceae28ea26e44df33f2167b28e7e9252335410' : 'https://doi.org/10.5281/zenodo.17371596'}>Data and analysis archive</a>.</p>
+        </div>
+      </div>
+    </details>
+  ))}
+</section>
+
+<style>
+  .study-results { margin-top: 32px; border-top: 1px solid #c5d1ca; padding-top: 24px; color: #293f3b; }
+  h3 { color: #293f3b; font: 400 28px/1.2 Georgia, serif; letter-spacing: 0; margin: 0 0 20px; }
+  details { border-bottom: 1px solid #c5d1ca; padding: 8px 0; }
+  summary { cursor: pointer; min-height: 44px; padding: 12px 0; color: #21625b; }
+  .summary-citation { font-size: 13px; margin-left: 20px; color: #52675e; }
+  .result-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: 32px; padding: 24px 0 32px; align-items: start; }
+  figure { min-width: 0; margin: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  figcaption { color: #52675e; font-size: 12px; line-height: 1.6; margin: 12px 0 4px; }
+  .figure-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .result-copy { min-width: 0; }
+  h4 { color: #293f3b; font: 600 15px/1.4 Inter, system-ui, sans-serif; letter-spacing: 0; margin: 0 0 12px; }
+  p { color: #43534c; line-height: 1.7; font-size: 15px; margin: 0 0 24px; }
+  .source-credit, .source-note { color: #52675e; font-size: 12px; }
+  .source-credit { margin-bottom: 12px; }
+  a { color: #21625b; text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #328278; outline-offset: 4px; }
+  @media(max-width: 900px) {
+    .result-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .summary-citation { display: block; margin: 4px 0 0 20px; }
+  }
+</style>
