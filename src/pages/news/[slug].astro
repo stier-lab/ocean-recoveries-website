@@ -5,6 +5,8 @@ import ArticleSchema from '@components/seo/ArticleSchema.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
 import PaperInteractive from '@components/interactives/PaperInteractive.astro';
 import StudyIllustration from '@components/news/StudyIllustration.astro';
+import PublishedResults from '@components/publications/PublishedResults.astro';
+import { studyResultData } from '@data/studyResultData';
 import { posts } from '@data/posts';
 import { publications } from '@data/publications';
 import { storyTakeaways } from '@data/storyTakeaways';
@@ -42,6 +44,7 @@ const postDoiMap = createPublicationPostMap([post]);
 const publication = publications.find(paper => paper.doi && postDoiMap.has(paper.doi.toLowerCase()));
 const takeaway = publication ? storyTakeaways[publication.id] : undefined;
 const keyFindings = takeaway?.points ?? [];
+const hasPublishedResult = Object.values(studyResultData).some(result => result.publicationId === publication?.id);
 
 // Get related posts (same tags, excluding current)
 const relatedPosts = posts
@@ -302,6 +305,7 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
 
           <!-- Interactive figure built from this paper's model or results (if one exists) -->
           <PaperInteractive doiUrl={post.doiUrl} />
+          {hasPublishedResult && <PublishedResults publicationId={publication!.id} />}
 
           <!-- Citation Section -->
           <section class="citation-section" id="citation">
@@ -881,6 +885,11 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
   }
 
   :global(body:has(video[data-video-in-view])) .back-to-top {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  :global(body:has(.story-results)) .back-to-top {
     visibility: hidden;
     pointer-events: none;
   }

@@ -2,10 +2,9 @@
 import { publications } from '@data/publications';
 import manifest from '../../../assets/published-figures/manifest.json';
 import StudyResultChart from './StudyResultChart';
-import vega from '../../data/study-results/vega.json';
-import rennick from '../../data/study-results/rennick.json';
-import stier from '../../data/study-results/stier.json';
-const datasets = { 'vega-2026-healing': { study: 'vega', data: vega }, 'rennick-2022-kelp': { study: 'rennick', data: rennick }, 'stier-osenberg-2025-density': { study: 'stier', data: stier } } as const;
+import { studyResultData } from '@data/studyResultData';
+interface Props { publicationId?: string; }
+const { publicationId } = Astro.props;
 
 const results = [
   {
@@ -36,18 +35,19 @@ const results = [
   const paper = publications.find(paper => paper.id === result.paperId);
   const source = manifest.find(source => source.id === result.id);
   if (!paper?.doi || !source) throw new Error(`Missing published figure source: ${result.id}`);
-  return { ...result, paper, source };
-});
+  const dataset = studyResultData[result.id as keyof typeof studyResultData];
+  return { ...result, paper, source, ...dataset };
+}).filter(result => !publicationId || result.paperId === publicationId);
 ---
 
-<section class="study-results" aria-labelledby="study-results-title">
-  <h3 id="study-results-title">Published results</h3>
+<section class:list={['study-results', { 'story-results': publicationId }]} aria-labelledby="study-results-title">
+  <h3 id="study-results-title">{publicationId ? 'Evidence from the study' : 'Published results'}</h3>
   {results.map(result => (
-    <details class="result-detail" data-result={result.id}>
+    <details class="result-detail" id={result.id} data-result={result.id} open={!!publicationId}>
       <summary><span>{result.topic}</span><span class="summary-citation">{result.citation} · {result.figure}</span></summary>
       <div class="result-layout">
         <figure>
-          <StudyResultChart client:visible {...datasets[result.id as keyof typeof datasets]} />
+          <StudyResultChart client:visible study={result.study} data={result.data} />
           <noscript>
             <style is:global>.result-layout astro-island { display: none; }</style>
             <img src={`/images/results/${result.id}-preview.png`} alt={result.alt} width={result.source.outputs.preview.width} height={result.source.outputs.preview.height} loading="lazy" />
@@ -60,11 +60,21 @@ const results = [
           <p>{result.reading}</p>
           <h4>Study limits</h4>
           <p>{result.limit}</p>
+          <details class="data-notes">
+            <summary>Data and uncertainty</summary>
+            <p>{result.exclusions}</p>
+            <p>{result.uncertainty}</p>
+          </details>
+          <nav class="result-links" aria-label={`${result.topic} data and sharing`}>
+            <a href={`/data/study-results/${result.study}/observations.csv`} download={`${result.study}-observations.csv`} data-astro-reload>Full plotted data (CSV)</a>
+            <a href={`/data/study-results/${result.study}/estimates.csv`} download={`${result.study}-estimates.csv`} data-astro-reload>{result.study === 'vega' ? 'Treatment summaries (CSV)' : 'Model estimates (CSV)'}</a>
+            <a href={`/publications#${result.id}`} data-astro-reload>Link to this graph</a>
+          </nav>
           <p class="source-credit">
             <a href={`https://doi.org/${result.paper.doi}`}>{result.citation}, {result.paper.journal}, {result.figure}</a>.
             {result.copyright} {result.license && <a href={result.licenseUrl}>{result.license}</a>}
           </p>
-          <p class="source-note">Interactive redraw, not a simulation. Filters do not refit the model. <a href={result.id === 'vega-2026-healing' ? 'https://github.com/haydenvega/damselfish_coral_healing_public/tree/b28ebc1953ab6764fd175f265215f8afa2d4f769' : result.id === 'rennick-2022-kelp' ? 'https://github.com/stier-lab/sbc-2019-rennick-urchin-grazing-detritus/tree/84ceae28ea26e44df33f2167b28e7e9252335410' : 'https://doi.org/10.5281/zenodo.17371596'}>Data and analysis archive</a>.</p>
+          <p class="source-note">Interactive redraw, not a simulation. Filters do not refit the model. <a href={result.archive}>Data and analysis archive</a>.</p>
         </div>
       </div>
     </details>
@@ -73,8 +83,9 @@ const results = [
 
 <style>
   .study-results { margin-top: 32px; border-top: 1px solid #c5d1ca; padding-top: 24px; color: #293f3b; }
+  .story-results { background: #fff; padding: 24px 16px; margin-block: 40px; }
   h3 { color: #293f3b; font: 400 28px/1.2 Georgia, serif; letter-spacing: 0; margin: 0 0 20px; }
-  details { border-bottom: 1px solid #c5d1ca; padding: 8px 0; }
+  details { border-bottom: 1px solid #c5d1ca; padding: 8px 0; scroll-margin-top: 104px; }
   summary { cursor: pointer; min-height: 44px; padding: 12px 0; color: #21625b; }
   .summary-citation { font-size: 13px; margin-left: 20px; color: #52675e; }
   .result-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: 32px; padding: 24px 0 32px; align-items: start; }
@@ -83,6 +94,12 @@ const results = [
   figcaption { color: #52675e; font-size: 12px; line-height: 1.6; margin: 12px 0 4px; }
   .figure-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
   .result-copy { min-width: 0; }
+  .data-notes { margin-bottom: 12px; }
+  .data-notes summary { font-size: 14px; }
+  .data-notes p { font-size: 13px; margin-bottom: 12px; }
+  .result-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 8px 0 20px; }
+  .result-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+  .story-results .result-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   h4 { color: #293f3b; font: 600 15px/1.4 Inter, system-ui, sans-serif; letter-spacing: 0; margin: 0 0 12px; }
   p { color: #43534c; line-height: 1.7; font-size: 15px; margin: 0 0 24px; }
   .source-credit, .source-note { color: #52675e; font-size: 12px; }
@@ -93,4 +110,26 @@ const results = [
     .result-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .summary-citation { display: block; margin: 4px 0 0 20px; }
   }
+  @media(max-width: 420px) { .story-results { padding-inline: 8px; } }
 </style>
+
+<script>
+  const revealResult = () => {
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const detail = document.getElementById(id);
+    if (!(detail instanceof HTMLDetailsElement) || !detail.matches('.result-detail')) return;
+    detail.open = true;
+    requestAnimationFrame(() => { if (detail.isConnected) detail.scrollIntoView({ block: 'start' }); });
+  };
+  const removeResultListener = () => window.removeEventListener('hashchange', revealResult);
+  const initResultLinks = () => {
+    removeResultListener();
+    if (!document.querySelector('.result-detail')) return;
+    window.addEventListener('hashchange', revealResult);
+    revealResult();
+  };
+  initResultLinks();
+  document.addEventListener('astro:page-load', initResultLinks);
+  document.addEventListener('astro:before-swap', removeResultListener);
+</script>
