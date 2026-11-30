@@ -23,9 +23,9 @@ export const storyTakeaways: Record<string, StoryTakeaway> = {
     source: 'src/data/publications.ts: detmer-2026-ecolmodel abstract',
   },
   'stier-osenberg-2025-ele': {
-    points: ['Density-dependent mortality varied widely among studies, including studies of the same fish species.', 'Predators, body size, colonization density, and study context help explain why crowding does not have one consistent effect.'],
+    points: ['Density-dependent mortality varied widely among studies, including studies of the same fish species.', 'Predators strengthened density dependence in paired experiments; initial density and study duration were associated with its strength in the final moderator model.'],
     scope: 'Meta-analysis of nearshore fishes, mainly during early or small life stages.',
-    source: 'src/data/publications.ts: stier-osenberg-2025-ele abstract',
+    source: 'Stier and Osenberg (Ecology Letters) 2025.pdf: Results, pages 7-9',
   },
   'samhouri-2025-plosclim': {
     points: ['Updating harvest rules for climate-driven changes did not improve fish biomass and yield in every modeled scenario.', 'Which strategy performed better depended on the demographic change and whether management prioritized biomass or harvest.'],

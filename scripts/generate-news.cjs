@@ -221,6 +221,10 @@ for (const file of files) {
 
   // Get PDF URL from publications_full.json using publicationId
   const pdfUrl = publicationsPdfMap[data.publicationId] || '';
+  const storyLead = data.analysis.storyLead;
+  if (storyLead && ['question', 'finding', 'scope'].some(key => typeof storyLead[key] !== 'string' || !storyLead[key].trim())) {
+    throw new Error(`Incomplete evidence-first story lead in ${file}`);
+  }
 
   const post = {
     slug,
@@ -234,7 +238,8 @@ for (const file of files) {
     content: escapeForTemplate(content),
     doiUrl: data.doiUrl || '',
     openAccess: data.openAccess || false,
-    pdfUrl: pdfUrl
+    pdfUrl: pdfUrl,
+    storyLead
   };
 
   posts.push(post);
@@ -284,6 +289,7 @@ let tsContent = `export interface BlogPost {
   doiUrl?: string;
   openAccess?: boolean;
   pdfUrl?: string;
+  storyLead?: { question: string; finding: string; scope: string };
 }
 
 export const posts: BlogPost[] = [
@@ -303,7 +309,7 @@ for (const post of posts) {
     doiUrl: "${escDQ(post.doiUrl)}",
     openAccess: ${post.openAccess},
     pdfUrl: "${escDQ(post.pdfUrl)}",
-    content: \`${post.content}\`,
+${post.storyLead ? `    storyLead: ${JSON.stringify(post.storyLead)},\n` : ''}    content: \`${post.content}\`,
   },
 `;
 }

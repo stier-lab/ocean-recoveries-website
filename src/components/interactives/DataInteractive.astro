@@ -166,6 +166,9 @@ const cols = data.kind === 'grid' ? (gridTotal <= 100 ? 10 : gridTotal <= 200 ? 
       const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-row]'));
       const show = (vi: number) => {
         const v = data.views[vi];
+        const viewMax = v.max ?? max;
+        const unit = v.unit ?? data.unit;
+        root.querySelector<HTMLElement>('.di-metric')!.textContent = `${v.metric ?? data.metric}${unit ? ` (${unit})` : ''}`;
         rows.forEach((row, i) => {
           const b = v.bars[i];
           row.classList.toggle('di-row-hidden', !b);
@@ -174,12 +177,12 @@ const cols = data.kind === 'grid' ? (gridTotal <= 100 ? 10 : gridTotal <= 200 ? 
           row.querySelector<HTMLElement>('[data-label]')!.textContent = b.label;
           row.querySelector<HTMLElement>('[data-val]')!.textContent = b.display ?? fmt(b.value);
           const bar = row.querySelector<HTMLElement>('[data-bar]')!;
-          requestAnimationFrame(() => { bar.style.width = `${Math.max(0, (b.value / max) * 100)}%`; });
+          requestAnimationFrame(() => { bar.style.width = `${Math.max(0, (b.value / viewMax) * 100)}%`; });
           const ci = row.querySelector<HTMLElement>('[data-ci]')!;
           if (b.lo !== undefined && b.hi !== undefined) {
             ci.classList.add('on');
-            ci.style.left = `${(b.lo / max) * 100}%`;
-            ci.style.width = `${((b.hi - b.lo) / max) * 100}%`;
+            ci.style.left = `${(b.lo / viewMax) * 100}%`;
+            ci.style.width = `${((b.hi - b.lo) / viewMax) * 100}%`;
           } else ci.classList.remove('on');
         });
         note.innerHTML = v.note;

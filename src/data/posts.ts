@@ -11,6 +11,7 @@ export interface BlogPost {
   doiUrl?: string;
   openAccess?: boolean;
   pdfUrl?: string;
+  storyLead?: { question: string; finding: string; scope: string };
 }
 
 export const posts: BlogPost[] = [
@@ -51,14 +52,29 @@ White, Mack; James, W. Ryan; Lemoine, Nathan P.; Peters, Joseph R.; Stier, Adria
     title: "Coral-Associated Fish Accelerate Coral Wound Healing",
     date: "2026-06-15",
     author: "Vega et al.",
-    excerpt: "In a Mo'orea experiment, corals sharing their branches with damselfish healed injuries far faster, closing large wounds roughly twice as quickly and holding onto their photosynthetic performance, showing that reef fishes help corals recover from physical damage, not just grow.",
+    excerpt: "In a 21-day aquarium experiment in Mo'orea, Pocillopora with resident damselfish healed small wounds about 38% faster and large wounds about 55% faster than fragments without fish.",
     featuredImage: "/images/pocillopora-damselfish-reef-school.jpeg",
     tags: ["Publication","2026","Coral","Mutualism","Recovery","Symbiosis"],
     aliases: ["coral-s-live-in-fish-are-reef-medics-that-speed-wound-healin"],
     doiUrl: "https://doi.org/10.1098/rsbl.2026.0177",
     openAccess: true,
     pdfUrl: "https://drive.google.com/open?id=1fXL6SgnHfVD8NxQ-lqqMuFpwlYcU3B3r&usp=drive_fs",
-    content: `We have come to think of a coral not as a single organism but as a holobiont: a coral animal, its photosynthetic algae, and a broader cast of fishes and invertebrates that live in and around its branches. Much of the recent excitement about these partnerships has focused on how they help corals cope with slow, large-scale stressors like warming and bleaching. But corals also face a more immediate hazard: physical injury from predators, storms, and handling. A wound that fails to close can be overgrown by algae or invaded by pathogens, threatening the whole colony. Whether the fishes living inside a coral help it heal those wounds had gone almost entirely untested. Led by Hayden Vega, and working with Craig Osenberg, Ashley Seifert, Ninah Munk, and me, we set out to find out. At the Gump Station in Mo'orea, French Polynesia, we ran a controlled experiment on the branching coral Pocillopora, one of the most common reef-builders in the lagoon and a favorite home of the yellowtail damselfish, Dascyllus flavicaudus. We cut 72 coral fragments to a standard size, then gave them either no wound, a small wound, or a large wound. Half the tanks housed a group of damselfish; the other half had none. Every coral received the same food and light. Then, for three weeks, we photographed the wounds and watched them close. The fish made a striking difference, and the difference grew with the size of the injury. For small wounds, corals living with damselfish healed about 38% faster than corals without them. For large wounds, the effect was even larger: healing rates jumped by 55%, so that wounded corals with fish closed their injuries roughly twice as fast as those without. By the end of the experiment, most of the wounds on corals with fish had fully closed, while most of the wounds on corals without fish were still open. Because our clock stopped at 21 days, we almost certainly underestimated how much the fish helped. Healing was not the only thing that suffered when fish were absent. We also measured photosynthetic efficiency, a gauge of how well the coral's algal symbionts were working. In corals with damselfish, that efficiency stayed high regardless of how badly the coral had been wounded. In corals without fish, it fell steadily as wounds got larger. Turf algae told the same story: colonizing algae took hold on wounds about nine times more often when fish were absent, exactly where a coral can least afford the competition. Interestingly, the fish did not measurably change how much new skeleton the corals laid down. Their benefit was concentrated in tissue repair and symbiont performance. Why would a resident fish speed a coral's recovery? Several mechanisms likely act together. Damselfish excrete ammonium-rich waste that fertilizes the coral's algae, supplying the extra energy that rebuilding tissue demands. Their constant movement through the branches, especially at night when oxygen runs low and the metabolic cost of healing is high, stirs water and delivers oxygen. And by keeping wounds from being smothered by algae, they buy the coral time to close them. Together, these findings add tissue repair to the growing list of ways coral-associated fishes support reef resilience, alongside their known roles in coral growth and heat tolerance. Protecting these everyday partnerships may be as important for reef recovery as protecting the corals themselves.
+    storyLead: {"question":"Do resident fishes help wounded corals heal?","finding":"In this 21-day experiment, Pocillopora with resident damselfish healed large wounds about 55% faster: 0.204 versus 0.131 cm² per day without fish. The corresponding increase for small wounds was about 38%.","scope":"An aquarium experiment in Mo'orea with Dascyllus flavicaudus, not a test of whole-reef recovery."},
+    content: `## The experiment
+
+At Gump Station in Mo'orea, the team assigned 72 Pocillopora fragments to unwounded, small-wound, or large-wound treatments in six aquaria. Three tanks contained resident Dascyllus flavicaudus; three had no fish. All tanks received the same supplemental food. Fish treatment was assigned at tank level, and the analyses accounted for tank.
+
+Healing rates were calculated from the change in wound area over 21 days. One small-wound fragment without fish lost tissue rather than healing and was excluded from the healing-rate analysis, leaving 47 wounded fragments. Across wound sizes, 16 of 24 fragments with fish had closed wounds by day 21, compared with 9 of 23 retained fragments without fish.
+
+## Other responses
+
+Photosynthetic efficiency was higher in wounded fragments with fish, with the largest difference in the large-wound treatment. Seven of the eight fragments with algae persisting on wounds had no fish. The study detected no significant fish effect on skeletal growth during the experiment; this does not establish that fish never affect coral growth.
+
+## What remains uncertain
+
+Nutrient supply and fish-driven water movement are possible explanations for faster repair, but the experiment did not isolate those pathways. Fish were not observed grazing wound algae. Less persistent algae could reflect faster closure, rather than direct algae removal by fish.
+
+The 21-day calculation underestimates healing rates for wounds that closed earlier, because their exact closure times were not resolved for every fragment. Three tanks per fish treatment and standardized aquarium conditions also limit extrapolation to reefs. Wound closure measures tissue repair, not complete branch regrowth or whole-reef recovery.
 
 ## Citation
 
@@ -95,14 +111,31 @@ Detmer, A. Raine; Osenberg, Craig W.; Stier, Adrian C.; Moeller, Holly V. (2026)
     title: "Reef Fish Crowding Effects Vary Across Species and Contexts",
     date: "2025-12-18",
     author: "Stier et al.",
-    excerpt: "This meta-analysis of 38 reef fish species across 56 studies shows that density-dependent mortality varies substantially both within and among species, changing how scientists think about fish population regulation.",
+    excerpt: "A synthesis of 147 estimates from 56 studies of 38 nearshore fish species found that crowding generally increased mortality, but the strength and sometimes direction of the relationship varied within species.",
     featuredImage: "/images/barracuda-school-underwater-blue.jpg",
     tags: ["Publication","2025"],
     aliases: ["fish-populations-don-t-follow-simple-rules-and-that-changes-"],
     doiUrl: "https://doi.org/10.1111/ele.70262",
     openAccess: false,
     pdfUrl: "https://drive.google.com/open?id=1u1irOFvUhBBwtxh5U5lyzpS5tVJz_n16&usp=drive_fs",
-    content: `This meta-analysis of 38 reef fish species across 56 studies shows that density-dependent mortality varies substantially both within and among species, changing how scientists think about fish population regulation. The researchers conducted a broad meta-analysis examining 147 estimates of intraspecific density-dependent mortality from studies of reef fish, primarily during early life stages. The magnitude of density-dependent mortality was inconsistent both within and among species. Predators amplified the negative effects of density on fish survival. Density-dependent mortality was greater for species that typically colonize at low densities or achieve larger maximum sizes. Even within a single species, the strength of density-dependent mortality varied substantially, often by several orders of magnitude, and sometimes changed sign. Understanding population regulation is essential for fisheries management and conservation. The study shows that density dependence does not operate consistently. Environmental context, predator presence, and species traits all shape how fish populations respond to crowding.
+    storyLead: {"question":"How consistently does crowding increase fish mortality?","finding":"Across 147 estimates from 56 studies of 38 nearshore fish species, mortality generally increased with density. Yet estimates varied by orders of magnitude within some species, and some changed sign. Predators strengthened density dependence in paired experiments.","scope":"A synthesis mainly of early or small life stages, not a single population followed through its whole life cycle."},
+    content: `## Comparing studies
+
+The synthesis combined observational studies and density manipulations, mainly of early or small life stages. The estimated parameter beta measures how much per-capita mortality changes with fish density. A positive value means mortality increases with crowding; a negative value means the opposite. These estimates describe a relationship, not the percentage of fish dying.
+
+The pooled estimate was positive, but there was no single crowding effect shared by all species or settings. Some species had estimates spanning several orders of magnitude, and some had both positive and negative estimates.
+
+## Predators and study context
+
+Eleven experiments included paired predator-present and predator-absent treatments. Density dependence was stronger with predators in every paired comparison. The model estimates have wide confidence intervals, so the average contrast should not be treated as a universal multiplier of mortality risk.
+
+Among studies with predators, lower initial fish density and longer study duration were associated with stronger density dependence in the final moderator model. Average body size and maximum length were not significant predictors in that model.
+
+## What remains uncertain
+
+Much of the variation remained unexplained. Refuge availability, habitat complexity and predator assemblages are plausible contributors, but inconsistent reporting prevented the synthesis from separating all of them. Differences among studies do not by themselves identify the mechanisms responsible.
+
+The findings apply to the species and settings studied, mostly small or young nearshore fishes. They do not establish a fixed crowding threshold for all fishes or directly predict the recovery of an entire fishery.
 
 ## Citation
 
@@ -369,14 +402,29 @@ Lenihan, Hunter S.; Fitzgerald, Sean P.; Reed, Daniel C.; Hofmeister, Jennifer K
     title: "Kelp Forest Collapse Depends on Urchin Grazing and Kelp Supply",
     date: "2022-01-15",
     author: "Rennick et al.",
-    excerpt: "Scientists discovered that sea urchins cause severe kelp forest collapse when their grazing overwhelms kelp production, but kelp detritus (dead kelp pieces) can prevent this collapse by feeding urchins and reducing their appetite for living kelp.",
+    excerpt: "Across 21 years of Santa Barbara Channel records, attached kelp biomass was about 50-fold lower when estimated urchin consumption capacity exceeded detrital kelp supply than when supply exceeded capacity.",
     featuredImage: "/images/kelp_canopy.jpg",
     tags: ["Publication","2022","Conservation","Kelp"],
     aliases: ["scientists-crack-the-code-of-when-sea-urchins-destroy-kelp-f"],
     doiUrl: "https://doi.org/10.1002/ecy.3673",
     openAccess: true,
     pdfUrl: "https://drive.google.com/open?authuser=astier%40ucsb.edu&id=1aV60WNbrmwNzmBe1ImLu0_LzXxh6MW5I&usp=drive_fs",
-    content: `Scientists discovered that sea urchins cause severe kelp forest collapse when their grazing overwhelms kelp production, but kelp detritus (dead kelp pieces) can prevent this collapse by feeding urchins and reducing their appetite for living kelp. Researchers conducted laboratory feeding experiments with different densities of sea urchins, then combined those results with 21 years of kelp forest monitoring data from the Santa Barbara Channel to predict when urchin grazing would exceed kelp production. When urchin grazing capacity exceeded kelp production, sea urchins caused a 50-fold reduction in giant kelp biomass. The balance between herbivory and production determines when kelp forests collapse into urchin barrens. Detrital kelp supply suppresses deforestation by providing alternative food for urchins. Urchin foraging rates vary predictably with urchin biomass, allowing scientists to forecast ecosystem collapse. The research provides a mechanistic understanding of kelp forest collapse, helping scientists predict when and where these productive ecosystems might shift to low-diversity urchin barrens that persist for decades and provide fewer services to people and nature.
+    storyLead: {"question":"Why do dense urchin populations not always mean less kelp?","finding":"Urchin biomass alone did not explain the pattern. Across 21 years of records, attached kelp biomass averaged about 50-fold lower when estimated consumption capacity exceeded detrital supply than when supply exceeded capacity.","scope":"Aquarium grazing trials combined with observations at nine Santa Barbara Channel sites, not a field experiment removing drift kelp."},
+    content: `## From feeding trials to field records
+
+The team measured kelp consumption by red and purple urchins across a range of biomasses in aquarium trials. Consumption increased approximately linearly with urchin biomass. Applying those relationships to 21 years of Santa Barbara Coastal LTER surveys estimated how much kelp local urchin populations could consume, rather than how much they actually consumed in the field.
+
+Detrital supply was estimated from summer kelp biomass and the average fraction lost as blades and fronds, using loss measurements from three sites. The field comparison covered nine sites. Detritus here means detached kelp available as food, not total production of living kelp.
+
+## What the comparison supports
+
+Kelp biomass was much lower, on average, where estimated consumption capacity exceeded detrital supply. Conversely, some records contained both abundant urchins and abundant kelp. This is consistent with urchins feeding on detached kelp instead of grazing attached plants when detrital food is available. It does not show that the field records underwent a 50-fold decline caused by urchins.
+
+## What remains uncertain
+
+The field study did not experimentally stop drift delivery or directly measure grazing at every site. Detrital supply was calculated partly from attached kelp biomass, so supply classes are not independent experimental treatments. The calculation also assumed lost kelp was available on the seafloor, although some material is exported.
+
+The pencil animation illustrates a proposed sequence; its timing and the drift slider are not a reconstruction of a measured field transition. The results support examining food supply alongside consumer biomass, not a universal urchin threshold or a validated forecast for every kelp forest.
 
 ## Citation
 

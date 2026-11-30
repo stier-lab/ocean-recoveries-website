@@ -12,17 +12,22 @@
   "accuracyScore": 9,
   "issuesFound": 0,
   "analysis": {
-    "summary": "This meta-analysis of 38 reef fish species across 56 studies shows that density-dependent mortality varies substantially both within and among species, changing how scientists think about fish population regulation.",
+    "summary": "A synthesis of 147 estimates from 56 studies of 38 nearshore fish species found that crowding generally increased mortality, but the strength and sometimes direction of the relationship varied within species.",
+    "storyLead": {
+      "question": "How consistently does crowding increase fish mortality?",
+      "finding": "Across 147 estimates from 56 studies of 38 nearshore fish species, mortality generally increased with density. Yet estimates varied by orders of magnitude within some species, and some changed sign. Predators strengthened density dependence in paired experiments.",
+      "scope": "A synthesis mainly of early or small life stages, not a single population followed through its whole life cycle."
+    },
     "keyQuestion": "How variable is density-dependent mortality in reef fishes, and what factors drive this variation?",
     "approach": "The researchers conducted a meta-analysis examining 147 estimates of intraspecific density-dependent mortality from studies of reef fish, primarily during early life stages.",
     "keyFindings": [
       "The magnitude of density-dependent mortality was inconsistent both within and among species",
       "Predators amplified the negative effects of density on fish survival",
-      "Density-dependent mortality was greater for species that typically colonize at low densities or achieve larger maximum sizes",
+      "In the final moderator model, lower initial density and longer study duration were associated with stronger density dependence; average body size and maximum length were not significant predictors",
       "Even within a single species, the strength of density-dependent mortality varied substantially, often by several orders of magnitude, and sometimes changed sign"
     ],
     "stickyFact": "The strength of density-dependent mortality varied by several orders of magnitude within single species and sometimes even changed direction.",
-    "whyItMatters": "Understanding population regulation is essential for fisheries management and conservation. The study shows that density dependence does not operate consistently. Environmental context, predator presence, and species traits all shape how fish populations respond to crowding.",
+    "whyItMatters": "The synthesis finds no single species-specific crowding effect. Predator experiments support one mechanism, while substantial unexplained variation limits transferring estimates across settings.",
     "location": "Global nearshore marine ecosystems",
     "species": "38 species of reef fishes",
     "themes": [
@@ -34,7 +39,7 @@
     ],
     "slug": "fish-populations-don-t-follow-simple-rules-and-that-changes-",
     "newsHeadline": "Reef Fish Crowding Effects Vary Across Species and Contexts",
-    "essay": "This meta-analysis of 38 reef fish species across 56 studies shows that density-dependent mortality varies substantially both within and among species, changing how scientists think about fish population regulation. The researchers conducted a broad meta-analysis examining 147 estimates of intraspecific density-dependent mortality from studies of reef fish, primarily during early life stages. The magnitude of density-dependent mortality was inconsistent both within and among species. Predators amplified the negative effects of density on fish survival. Density-dependent mortality was greater for species that typically colonize at low densities or achieve larger maximum sizes. Even within a single species, the strength of density-dependent mortality varied substantially, often by several orders of magnitude, and sometimes changed sign. Understanding population regulation is essential for fisheries management and conservation. The study shows that density dependence does not operate consistently. Environmental context, predator presence, and species traits all shape how fish populations respond to crowding."
+    "essay": "## Comparing studies\n\nThe synthesis combined observational studies and density manipulations, mainly of early or small life stages. The estimated parameter beta measures how much per-capita mortality changes with fish density. A positive value means mortality increases with crowding; a negative value means the opposite. These estimates describe a relationship, not the percentage of fish dying.\n\nThe pooled estimate was positive, but there was no single crowding effect shared by all species or settings. Some species had estimates spanning several orders of magnitude, and some had both positive and negative estimates.\n\n## Predators and study context\n\nEleven experiments included paired predator-present and predator-absent treatments. Density dependence was stronger with predators in every paired comparison. The model estimates have wide confidence intervals, so the average contrast should not be treated as a universal multiplier of mortality risk.\n\nAmong studies with predators, lower initial fish density and longer study duration were associated with stronger density dependence in the final moderator model. Average body size and maximum length were not significant predictors in that model.\n\n## What remains uncertain\n\nMuch of the variation remained unexplained. Refuge availability, habitat complexity and predator assemblages are plausible contributors, but inconsistent reporting prevented the synthesis from separating all of them. Differences among studies do not by themselves identify the mechanisms responsible.\n\nThe findings apply to the species and settings studied, mostly small or young nearshore fishes. They do not establish a fixed crowding threshold for all fishes or directly predict the recovery of an entire fishery."
   },
   "reviewDetails": {
     "overallAssessment": "The public story has been tightened to reduce headline overclaim and AI-style framing; no unresolved story issues remain flagged.",

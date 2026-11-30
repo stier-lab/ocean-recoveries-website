@@ -12,17 +12,22 @@
   "accuracyScore": 9,
   "issuesFound": 0,
   "analysis": {
-    "summary": "Scientists discovered that sea urchins cause severe kelp forest collapse when their grazing overwhelms kelp production, but kelp detritus (dead kelp pieces) can prevent this collapse by feeding urchins and reducing their appetite for living kelp.",
-    "keyQuestion": "When and why do sea urchins switch from coexisting peacefully with kelp forests to completely destroying them?",
-    "approach": "Researchers conducted laboratory feeding experiments with different densities of sea urchins, then combined those results with 21 years of kelp forest monitoring data from the Santa Barbara Channel to predict when urchin grazing would exceed kelp production.",
+    "summary": "Across 21 years of Santa Barbara Channel records, attached kelp biomass was about 50-fold lower when estimated urchin consumption capacity exceeded detrital kelp supply than when supply exceeded capacity.",
+    "keyQuestion": "Why can dense urchin populations coexist with kelp at some sites and years?",
+    "storyLead": {
+      "question": "Why do dense urchin populations not always mean less kelp?",
+      "finding": "Urchin biomass alone did not explain the pattern. Across 21 years of records, attached kelp biomass averaged about 50-fold lower when estimated consumption capacity exceeded detrital supply than when supply exceeded capacity.",
+      "scope": "Aquarium grazing trials combined with observations at nine Santa Barbara Channel sites, not a field experiment removing drift kelp."
+    },
+    "approach": "Laboratory grazing trials estimated consumption capacity from red and purple urchin biomass. The team applied those relationships to 21 years of surveys at nine sites and compared the estimates with detrital supply inferred from kelp biomass losses.",
     "keyFindings": [
-      "When urchin grazing capacity exceeded kelp production, sea urchins caused a 50-fold reduction in giant kelp biomass",
-      "The balance between herbivory and production determines when kelp forests collapse into urchin barrens",
-      "Detrital kelp supply suppresses deforestation by providing alternative food for urchins",
-      "Urchin foraging rates vary predictably with urchin biomass, allowing scientists to forecast ecosystem collapse"
+      "Mean attached kelp biomass was about 50-fold lower in records where estimated consumption capacity exceeded detrital supply",
+      "Kelp biomass sometimes remained high despite high urchin biomass",
+      "The observations support the hypothesis that detritus can reduce grazing pressure on attached kelp",
+      "Estimated consumption capacity is not a direct measurement of field grazing, and the comparison does not establish a universal collapse threshold"
     ],
-    "stickyFact": "Sea urchins caused a 50-fold reduction in giant kelp biomass when their grazing capacity exceeded kelp production.",
-    "whyItMatters": "The research provides a mechanistic understanding of kelp forest collapse, helping scientists predict when and where these productive ecosystems might shift to low-diversity urchin barrens that persist for decades and provide fewer services to people and nature.",
+    "stickyFact": "Dense urchin populations sometimes coexisted with abundant kelp; the balance between estimated consumption capacity and detrital supply helped distinguish the patterns.",
+    "whyItMatters": "Urchin biomass alone can miss conditions associated with kelp loss. The study supports considering detrital food supply alongside grazing capacity, while leaving regional thresholds and prospective forecasts to further testing.",
     "location": "Santa Barbara Channel, California",
     "species": [
       "Giant kelp (Macrocystis pyrifera)",
@@ -37,7 +42,7 @@
     ],
     "slug": "scientists-crack-the-code-of-when-sea-urchins-destroy-kelp-f",
     "newsHeadline": "Kelp Forest Collapse Depends on Urchin Grazing and Kelp Supply",
-    "essay": "Scientists discovered that sea urchins cause severe kelp forest collapse when their grazing overwhelms kelp production, but kelp detritus (dead kelp pieces) can prevent this collapse by feeding urchins and reducing their appetite for living kelp. Researchers conducted laboratory feeding experiments with different densities of sea urchins, then combined those results with 21 years of kelp forest monitoring data from the Santa Barbara Channel to predict when urchin grazing would exceed kelp production. When urchin grazing capacity exceeded kelp production, sea urchins caused a 50-fold reduction in giant kelp biomass. The balance between herbivory and production determines when kelp forests collapse into urchin barrens. Detrital kelp supply suppresses deforestation by providing alternative food for urchins. Urchin foraging rates vary predictably with urchin biomass, allowing scientists to forecast ecosystem collapse. The research provides a mechanistic understanding of kelp forest collapse, helping scientists predict when and where these productive ecosystems might shift to low-diversity urchin barrens that persist for decades and provide fewer services to people and nature."
+    "essay": "## From feeding trials to field records\n\nThe team measured kelp consumption by red and purple urchins across a range of biomasses in aquarium trials. Consumption increased approximately linearly with urchin biomass. Applying those relationships to 21 years of Santa Barbara Coastal LTER surveys estimated how much kelp local urchin populations could consume, rather than how much they actually consumed in the field.\n\nDetrital supply was estimated from summer kelp biomass and the average fraction lost as blades and fronds, using loss measurements from three sites. The field comparison covered nine sites. Detritus here means detached kelp available as food, not total production of living kelp.\n\n## What the comparison supports\n\nKelp biomass was much lower, on average, where estimated consumption capacity exceeded detrital supply. Conversely, some records contained both abundant urchins and abundant kelp. This is consistent with urchins feeding on detached kelp instead of grazing attached plants when detrital food is available. It does not show that the field records underwent a 50-fold decline caused by urchins.\n\n## What remains uncertain\n\nThe field study did not experimentally stop drift delivery or directly measure grazing at every site. Detrital supply was calculated partly from attached kelp biomass, so supply classes are not independent experimental treatments. The calculation also assumed lost kelp was available on the seafloor, although some material is exported.\n\nThe pencil animation illustrates a proposed sequence; its timing and the drift slider are not a reconstruction of a measured field transition. The results support examining food supply alongside consumer biomass, not a universal urchin threshold or a validated forecast for every kelp forest."
   },
   "reviewDetails": {
     "overallAssessment": "The public story has been rebuilt from the vetted summary, approach, findings, and significance fields; no unresolved fabrication or AI-style story issues remain flagged.",

@@ -28,7 +28,7 @@ export interface CompareData extends Base {
   kind: 'compare';
   metric: string;
   unit?: string;
-  views: { label: string; bars: Bar[]; note: string }[];
+  views: { label: string; bars: Bar[]; note: string; metric?: string; unit?: string; max?: number }[];
 }
 export interface GridData extends Base {
   kind: 'grid';

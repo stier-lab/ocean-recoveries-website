@@ -37,7 +37,7 @@ const formatDate = (dateStr: string) => {
 };
 
 // Calculate reading time (average 200 words per minute)
-const wordCount = post.content.split(/\s+/).length;
+const wordCount = [post.content, post.storyLead?.finding ?? '', post.storyLead?.scope ?? ''].join(' ').split(/\s+/).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
 const postDoiMap = createPublicationPostMap([post]);
@@ -45,6 +45,8 @@ const publication = publications.find(paper => paper.doi && postDoiMap.has(paper
 const takeaway = publication ? storyTakeaways[publication.id] : undefined;
 const keyFindings = takeaway?.points ?? [];
 const hasPublishedResult = Object.values(studyResultData).some(result => result.publicationId === publication?.id);
+const storyLead = hasPublishedResult ? post.storyLead : undefined;
+const ProseContainer = storyLead ? 'details' : 'div';
 
 // Get related posts (same tags, excluding current)
 const relatedPosts = posts
@@ -88,7 +90,13 @@ const extractTableOfContents = (content: string): TocItem[] => {
   return toc;
 };
 
-const tableOfContents = extractTableOfContents(post.content);
+const tableOfContents = storyLead ? [
+  { id: 'story-question', text: 'Question and finding', level: 2 },
+  { id: 'study-results-title', text: 'Evidence', level: 2 },
+  { id: 'study-background', text: 'Details and limitations', level: 2 },
+  { id: 'citation', text: 'Citation', level: 2 },
+  { id: 'share', text: 'Share', level: 2 },
+] : extractTableOfContents(post.content);
 const hasToc = tableOfContents.length > 2; // More than just Citation and Share
 ---
 
@@ -240,7 +248,7 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
 
           <div class="content-wrapper">
           <!-- Key Findings Box -->
-          {keyFindings.length > 0 && (
+          {!storyLead && keyFindings.length > 0 && (
             <aside class="key-findings">
               <div class="key-findings-header">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -257,8 +265,19 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
             </aside>
           )}
 
+          {storyLead && <section class="story-lead" aria-labelledby="story-question">
+            <h2 id="story-question">{storyLead.question}</h2>
+            <p class="story-finding">{storyLead.finding}</p>
+            <p class="story-scope">{storyLead.scope}</p>
+          </section>}
           <StudyIllustration publicationId={publication?.id} />
+          {storyLead && <>
+            <PaperInteractive doiUrl={post.doiUrl} />
+            <PublishedResults publicationId={publication!.id} />
+          </>}
           <!-- Article Content -->
+          <ProseContainer class:list={{ 'story-background': storyLead }} id={storyLead ? 'study-background' : undefined}>
+            {storyLead && <summary>Study details and limitations</summary>}
           <div class="prose-content">
             {post.content.split('\n\n').map((block, index) => {
               if (block.trim() === '---') {
@@ -302,10 +321,11 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
               }
             })}
           </div>
+          </ProseContainer>
 
           <!-- Interactive figure built from this paper's model or results (if one exists) -->
-          <PaperInteractive doiUrl={post.doiUrl} />
-          {hasPublishedResult && <PublishedResults publicationId={publication!.id} />}
+          {!storyLead && <PaperInteractive doiUrl={post.doiUrl} />}
+          {!storyLead && hasPublishedResult && <PublishedResults publicationId={publication!.id} />}
 
           <!-- Citation Section -->
           <section class="citation-section" id="citation">
@@ -612,6 +632,16 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
   .content-wrapper {
     @apply max-w-3xl mx-auto xl:mx-0;
   }
+
+  .story-lead { margin-bottom: 32px; }
+  .story-lead h2 { font: 400 28px/1.3 Georgia, serif; color: #f1f5f9; margin: 0 0 20px; scroll-margin-top: 104px; }
+  .story-finding { color: #f1f5f9; font-size: 19px; line-height: 1.7; margin: 0 0 16px; }
+  .story-scope { color: #c1cbd3; font-size: 14px; line-height: 1.7; margin: 0; }
+  .story-background { border-block: 1px solid #53616d; padding-block: 12px 24px; margin-top: 32px; scroll-margin-top: 104px; }
+  .story-background > summary { cursor: pointer; min-height: 44px; padding-block: 12px; color: #f1f5f9; font-size: 17px; }
+  .story-background > summary:focus-visible { outline: 3px solid #4da8c9; outline-offset: 4px; }
+  .story-background .first-paragraph { font-size: 18px; }
+  .story-background .first-paragraph::first-letter { float: none; font: inherit; margin: 0; color: inherit; }
 
   /* Key Findings Box */
   .key-findings {
@@ -1097,6 +1127,7 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
           if (targetId) {
             const target = document.getElementById(targetId);
             if (target) {
+              if (target instanceof HTMLDetailsElement) target.open = true;
               const offset = 100;
               const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
               window.scrollTo({ top: targetPosition, behavior: 'smooth' });

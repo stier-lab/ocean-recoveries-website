@@ -1345,8 +1345,8 @@
  {
   "kind": "compare",
   "title": "How predators amplify crowding",
-  "intro": "When young reef fish settle densely, more of them die. This synthesis pulled together 147 estimates from 56 studies of 38 species to ask how strong that crowding effect is, and what makes it vary.",
-  "source": "From Stier & Osenberg (2025), Ecology Letters (Results). β is the increase in per capita mortality rate from one more fish per unit area (cm² per fish per day), back-transformed model means.",
+  "intro": "Mortality generally increased with density across 147 estimates from 56 studies of 38 nearshore fish species, but the strength and sometimes direction of the relationship varied within species.",
+  "source": "From Stier & Osenberg (2025), Ecology Letters (Results, pages 7–9). Predator means are back-transformed predictions from 11 paired experiments, with wide confidence intervals, not mortality probabilities. Variance percentages describe the simpler species/study/substudy model. β has units cm² per fish per day.",
   "metric": "Density-dependent mortality, β",
   "unit": "cm² per fish per day",
   "views": [
@@ -1365,10 +1365,13 @@
       "tone": "d"
      }
     ],
-    "note": "<strong>Crowding was far deadlier with predators around.</strong> Mean density-dependent mortality rose from 12.83 to 208.75, an average increase of about 1527% in these model predictions."
+    "note": "<strong>Predators strengthened density dependence in paired experiments.</strong> Back-transformed model means were 12.83 without predators and 208.75 with predators. Confidence intervals were wide; this contrast is not a universal multiplier of mortality risk."
    },
    {
     "label": "Where the variation lies",
+    "metric": "Share of variance in the simpler model",
+    "unit": "%",
+    "max": 100,
     "bars": [
      {
       "label": "Among species",
@@ -1376,13 +1379,13 @@
       "display": "~20%"
      },
      {
-      "label": "Among studies of the same species",
+      "label": "Among substudies within species",
       "value": 80,
       "display": "~80%",
       "tone": "c"
      }
     ],
-    "note": "<strong>Most of the variation was within species.</strong> Species identity explained roughly 20% of the variance; about 80% came from differences among studies of the same species, which sometimes disagreed by orders of magnitude."
+    "note": "<strong>Most variation was within species in this model.</strong> In the simpler species/study/substudy model, species identity accounted for roughly 20% of variance and substudies within species for about 80%. These percentages are not the variance breakdown of the final moderator model."
    }
   ],
   "doi": "10.1111/ele.70262"
