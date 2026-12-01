@@ -20,9 +20,9 @@ const { eyebrow, id } = Astro.props;
 <InteractiveFrame
   eyebrow={eyebrow}
   id={id}
-  title="Watch the wounds close"
-  intro="Coral fragments were given a small or large wound and kept with or without yellowtail damselfish for three weeks. Pick a wound size and press play to see each coral heal at the rate measured in the experiment."
-  source="Rates from Vega, Osenberg, Seifert, Munk & Stier (2026), Biology Letters (Results, Fig. 2), drawn to scale on a 3 × 4 cm fragment. The animation assumes each coral healed at its average rate. Rates based on day-21 wound areas underestimate healing for wounds that closed earlier; exact closure times were not resolved for every fragment."
+  title="Wound repair with and without fish"
+  intro="The fish-associated coral is healed while a wound remains open without fish in this illustrated comparison. The whole colonies show the biological setting; the experiment measured wounds on branch fragments."
+  source="Fragment healing rates from Vega, Osenberg, Seifert, Munk & Stier (2026), Biology Letters (Results, Fig. 2). The animation interpolates the published 21-day mean rates. Colony and wound sizes are illustrative, not to scale; calculated closure days are not observed closing dates for particular corals."
 >
   <div class="cw" data-cw>
     <div class="cw-top">
@@ -37,33 +37,14 @@ const { eyebrow, id } = Astro.props;
     </div>
 
     <div class="cw-panels">
-      {[{ k: 'none', label: 'Without damselfish' }, { k: 'fish', label: 'With damselfish' }].map((p) => (
+      {[{ k: 'fish', label: 'With damselfish' }, { k: 'none', label: 'Without damselfish' }].map((p) => (
         <figure class={`cw-panel cw-${p.k}`}>
-          <svg viewBox="0 0 220 220" class="cw-svg" role="img" aria-label={`${p.label}: coral fragment with a healing wound`}>
-            <rect x="0" y="0" width="220" height="220" fill="#0b2545"></rect>
-            {p.k === 'fish' && (
-              <g class="cw-fishes" aria-hidden="true">
-                {[[25, 46, 0], [192, 74, 1], [25, 170, 2]].map(([x, y, i]) => (
-                  <g transform={`translate(${x} ${y})`}>
-                    <g class="cw-swim" style={`--i:${i}`}>
-                      <ellipse rx="13" ry="8" fill="#334155"></ellipse>
-                      <path d="M-9,-6 V6 M-3,-8 V8" stroke="#e2e8f0" stroke-width="2"></path>
-                      <path d="M12,0 L22,-7 L22,7 Z" fill="#facc15"></path>
-                      <circle cx="-8" cy="-2" r="1.6" fill="#fff"></circle>
-                    </g>
-                  </g>
-                ))}
-              </g>
-            )}
-            <!-- fragment: 3 cm x 4 cm at 40 px/cm -->
-            <rect x="50" y="30" width="120" height="160" rx="22" fill="#b07a4f"></rect>
-            <g fill="#8a5a36" opacity="0.6">
-              {[[72, 52], [100, 46], [130, 56], [62, 92], [150, 100], [70, 150], [104, 170], [140, 160]].map(([x, y]) => (
-                <circle cx={x} cy={y} r="5"></circle>
-              ))}
-            </g>
-            <rect class="cw-wound" x="110" y="110" width="0" height="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"></rect>
-          </svg>
+          <div class="cw-colony" style={`--side:${p.k === 'fish' ? '0%' : '-100%'}; --wound-x:${p.k === 'fish' ? '63%' : '60%'}`} role="img" aria-label={`${p.label}: upright verrucose Pocillopora colony, ${p.k === 'fish' ? 'three fish sheltered between branches and a healed wound' : 'no fish and a visible open wound'}`}>
+            <img class="cw-layer" src="/images/research/vega-whole-colonies-photo-led-v5-clean.jpg" width="1200" height="600" loading="lazy" alt="" />
+            <div class="cw-wound" style={`--wound-rx:${p.k === 'fish' ? 0 : 8.5}%; --wound-ry:${p.k === 'fish' ? 0 : 9.5}%`}>
+              <img class="cw-layer" src="/images/research/vega-whole-colonies-photo-led-v5-wounded.jpg" width="1200" height="600" loading="eager" alt="" />
+            </div>
+          </div>
           <figcaption>
             <span class="cw-label">{p.label}</span>
             <span class="cw-stat" data-cw-stat={p.k}></span>
@@ -73,8 +54,8 @@ const { eyebrow, id } = Astro.props;
     </div>
 
     <div class="pi-field">
-      <div class="pi-field-top"><label for="cw-day">Day</label><output for="cw-day" data-cw-day>0</output></div>
-      <input class="pi-range" id="cw-day" type="range" min="0" max="21" step="0.1" value="0">
+      <div class="pi-field-top"><label for="cw-day">Day</label><output for="cw-day" data-cw-day>21</output></div>
+      <input class="pi-range" id="cw-day" type="range" min="0" max="21" step="0.1" value="21">
     </div>
 
     <div class="pi-verdict" data-cw-verdict aria-live="polite"></div>
@@ -86,14 +67,19 @@ const { eyebrow, id } = Astro.props;
   .cw-top { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; }
   .cw-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .cw-panel { margin: 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
-  .cw-svg { width: 100%; height: auto; display: block; }
+  .cw-colony { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: #fff; }
+  .cw-layer { position: absolute; top: 0; left: var(--side); width: 200%; max-width: none; height: 100%; display: block; }
+  .cw-wound {
+    position: absolute; inset: 0;
+    clip-path: ellipse(var(--wound-rx) var(--wound-ry) at var(--wound-x) 58%);
+    -webkit-mask-image: radial-gradient(ellipse var(--wound-rx) var(--wound-ry) at var(--wound-x) 58%, #000 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse var(--wound-rx) var(--wound-ry) at var(--wound-x) 58%, #000 65%, transparent 100%);
+  }
   .cw-panel figcaption { display: grid; gap: 0.15rem; padding: 0.6rem 0.75rem; background: rgba(255,255,255,0.03); }
   .cw-label { font-size: 0.85rem; font-weight: 700; color: #fff; }
   .cw-fish .cw-label { color: #4FB6A5; }
   .cw-stat { font-size: 0.8rem; color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums; }
-  .cw-swim { animation: cw-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
-  @keyframes cw-bob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, 4px); } }
-  @media (prefers-reduced-motion: reduce) { .cw-swim { animation: none; } }
+  @media (max-width: 600px) { .cw-panels { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
@@ -104,8 +90,6 @@ const { eyebrow, id } = Astro.props;
     large: { none: 0.131, fish: 0.204 },
   };
   const PCT: Record<Size, number> = { small: 38, large: 55 };            // % increase reported in Results
-  const PX_PER_CM = 40;
-  const ASPECT = 1.6; // wound drawn as a rectangle, width:height
 
   const init = () => {
     document.querySelectorAll<HTMLElement>('[data-cw]').forEach((root) => {
@@ -117,7 +101,7 @@ const { eyebrow, id } = Astro.props;
       const verdict = root.querySelector<HTMLElement>('[data-cw-verdict]')!;
       const playBtn = root.querySelector<HTMLButtonElement>('[data-cw-play]')!;
       const sizeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-size]'));
-      const wound = { none: root.querySelector<SVGRectElement>('.cw-none .cw-wound')!, fish: root.querySelector<SVGRectElement>('.cw-fish .cw-wound')! };
+      const wound = { none: root.querySelector<HTMLElement>('.cw-none .cw-wound')!, fish: root.querySelector<HTMLElement>('.cw-fish .cw-wound')! };
       const stat = { none: root.querySelector<HTMLElement>('[data-cw-stat="none"]')!, fish: root.querySelector<HTMLElement>('[data-cw-stat="fish"]')! };
       let size: Size = 'large';
       let raf: number | null = null;
@@ -127,17 +111,16 @@ const { eyebrow, id } = Astro.props;
         (['none', 'fish'] as const).forEach((k) => {
           const a0 = A0[size], r = RATE[size][k];
           const left = Math.max(0, a0 - r * day);
-          const hCm = Math.sqrt(left / ASPECT), wCm = hCm * ASPECT;
-          const w = wCm * PX_PER_CM, h = hCm * PX_PER_CM;
-          wound[k].setAttribute('x', (110 - w / 2).toFixed(1));
-          wound[k].setAttribute('y', (110 - h / 2).toFixed(1));
-          wound[k].setAttribute('width', w.toFixed(1));
-          wound[k].setAttribute('height', h.toFixed(1));
+          const radius = Math.sqrt(left / A0.large);
+          wound[k].style.setProperty('--wound-rx', `${16 * radius}%`);
+          wound[k].style.setProperty('--wound-ry', `${18 * radius}%`);
+          const colony = wound[k].parentElement!;
           const closeDay = a0 / r;
           const healed = Math.min(100, ((a0 - left) / a0) * 100);
           stat[k].textContent = left === 0
-            ? `Closed on day ${closeDay.toFixed(0)} · ${r.toFixed(3)} cm²/day`
+            ? `Model closure: day ${closeDay.toFixed(0)} · ${r.toFixed(3)} cm²/day`
             : `${healed.toFixed(0)}% healed · ${r.toFixed(3)} cm²/day`;
+          colony.setAttribute('aria-label', `${k === 'fish' ? 'Three damselfish sheltering inside an upright Pocillopora colony' : 'An upright Pocillopora colony without fish'}: ${left === 0 ? 'closed wound' : 'open wound'}, ${healed.toFixed(0)} percent healed in the rate illustration.`);
         });
         const n = RATE[size].none, f = RATE[size].fish;
         const pct = PCT[size]; // as reported in the paper (from unrounded estimates)
@@ -164,12 +147,12 @@ const { eyebrow, id } = Astro.props;
       sizeBtns.forEach((b) => b.addEventListener('click', () => {
         size = b.dataset.size as Size;
         sizeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        stop(); dayInput.value = '0'; draw(0);
+        stop(); dayInput.value = '21'; draw(21);
       }));
       dayInput.addEventListener('input', () => { stop(); draw(+dayInput.value); });
       playBtn.addEventListener('click', play);
       document.addEventListener('astro:before-swap', stop, { once: true });
-      draw(0);
+      draw(21);
     });
   };
   document.addEventListener('astro:page-load', init);
