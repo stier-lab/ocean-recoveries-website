@@ -1,0 +1,86 @@
+---
+import RecentStudyChart from '@components/publications/RecentStudyChart';
+import { recentStudyIds, recentStudyTables } from '@data/recentStudyData';
+interface Props { publicationId?: string }
+const { publicationId } = Astro.props;
+const study = publicationId ? recentStudyIds[publicationId] : undefined;
+const copy = {
+  white: {
+    title: 'Diversity, synchrony, and a steadier nutrient supply',
+    finding: 'Across 146 monitored communities, nutrient stability varied with species richness and the synchrony of fish biomass. The relationships also differed among monitoring programs.',
+    source: 'White et al. (2026), PNAS, Figure 3 and archived single-predictor models.',
+    doi: '10.1073/pnas.2532469123', archive: 'https://doi.org/10.5281/zenodo.22049683',
+    uncertainty: 'Lines show posterior medians of the fitted mean; shaded bands are equal-tail 95% credible intervals from the original published model draws. These are single-predictor models, with program-specific intercepts and slopes. Filters do not refit them. Richness and synchrony were standardized within programs for fitting, then returned to their original units for display. Stability was standardized across all communities and is also back-transformed here.',
+    limit: 'Nitrogen supply was estimated from monitored fish communities and excretion relationships, not measured continuously in the water. The points are observational; richness and synchrony were not experimentally manipulated. A single-predictor relationship is not an independent causal effect. Sampling and flux units differ among programs, so the annual panel is relative to each community’s own mean.',
+    observations: 'Community summaries (CSV)', estimates: 'Posterior curves and intervals (CSV)',
+    secondaryTitle: 'What “out of step” means here',
+    secondary: 'Synchrony describes how species’ biomass fluctuations line up through time. It is not a measure of fish swimming together. The published analysis connects these community dynamics with the stability of estimated nutrient supply.',
+  },
+  detmer: {
+    title: 'Which corals actually held fish?',
+    finding: 'The field survey recorded coral size and three resident damselfish species on 294 Pocillopora colonies. It provides an observational comparison for a separate model of stage-dependent host choice.',
+    source: 'Detmer et al. (2026), Ecological Modelling, Figure 4 and archived disturbance model; Holbrook and Schmitt’s 2005 north-shore Moorea survey.',
+    doi: '10.1016/j.ecolmodel.2026.111567', archive: 'https://doi.org/10.5281/zenodo.18776503',
+    uncertainty: 'All 294 source colonies are retained. Species with an unrecorded count are omitted only from that selection, rather than converted to zeros. Occupancy uses the same log-area bin boundaries as the archived figure. Its 95% Wilson intervals are descriptive calculations for this website, not confidence intervals reported for the evolutionary model. Full bin denominators are in the downloadable table.',
+    limit: 'A size–occupancy relationship does not establish active host preference: settlement, survival, habitat availability, and other processes can contribute. The model predicts consequences of partner choice under specified assumptions; the survey does not measure those recovery trajectories or test a restoration intervention.',
+    observations: 'Individual colony data (CSV)', estimates: 'Occupancy counts and intervals (CSV)',
+    secondaryTitle: 'The model asks a different question',
+    secondary: 'The model separates juvenile, small-adult, and large-adult hosts. Partners evolve a strong preference for adults, but that preference can produce smaller populations and slower recovery than weaker preferences, especially when partners improve host growth. The survey above describes the field pattern; those population consequences are model predictions.',
+  },
+  samhouri: {
+    title: 'What changes when management updates its targets?',
+    finding: 'Updating harvest rules can increase yield while reducing biomass, or increase biomass without increasing yield. Which tradeoff appears depends on whether climate changes carrying capacity or productivity, and in which direction.',
+    source: 'Samhouri et al. (2025), PLOS Climate, Figure 2 and archived assessment examples.',
+    doi: '10.1371/journal.pclm.0000624', archive: 'https://doi.org/10.5281/zenodo.15132874',
+    uncertainty: 'The first graph redraws archived deterministic scenarios: gradual fourfold changes ending at year 50, conservation threshold 1.2, and the years before that endpoint (the archive’s “pre” period), as in Figure 2. Mean biomass and cumulative harvest are expressed relative to fixed management in the same scenario. There are no sampling confidence intervals for these runs. The separate assessment panel retains the archive’s 95% intervals: credible intervals for hake, asymptotic confidence intervals for petrale sole and sablefish.',
+    limit: 'The management comparison is a generic population model, not an experimental evaluation of a particular fishery. Assessment points estimate unfished spawning biomass, not observed stock size. Assessment methods can change over time. Neither the artwork nor the assessment panel turns the generic management scenarios into a Pacific hake forecast.',
+    observations: 'Assessment reference points (CSV)', estimates: 'Archived management scenarios (CSV)',
+    secondaryTitle: 'A change in the target is also a management choice',
+    secondary: 'The assessment example shows why reference points need scrutiny: estimates can change as new information arrives. The model then asks what happens when harvest targets follow a changing reference point. Higher harvest and higher biomass are separate objectives, not interchangeable definitions of success.',
+  },
+};
+const content = study ? copy[study] : undefined;
+const rows = study ? recentStudyTables[study].observations : [];
+const columns = rows.length ? Object.keys(rows[0]) : [];
+const tableRows = rows.map(row => columns.map(c => String((row as Record<string, unknown>)[c] ?? 'Not recorded')));
+---
+{study && content && <section class="recent-evidence" id={`${study}-study-evidence`} aria-labelledby={`${study}-evidence-title`}>
+  <header><p class="evidence-eyebrow">Evidence from the study</p><h3 id={`${study}-evidence-title`}>{content.title}</h3><p>{content.finding}</p></header>
+  <RecentStudyChart client:visible study={study} />
+  <div class="evidence-notes">
+    <h4>{content.secondaryTitle}</h4><p>{content.secondary}</p>
+    <details><summary>Data and uncertainty</summary><p>{content.uncertainty}</p></details>
+    <details><summary>Study limits</summary><p>{content.limit}</p></details>
+    <details class="fallback-table"><summary>Source records</summary>
+      <div class="table-scroll" role="region" aria-label="Source records table" tabindex="0"><table><thead><tr>{columns.map(c => <th scope="col">{c.replaceAll('_', ' ')}</th>)}</tr></thead><tbody>{tableRows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>
+    </details>
+    <nav aria-label={`${study} study data`}>
+      <a href={`/data/study-results/${study}/observations.csv`} download data-astro-reload>{content.observations}</a>
+      <a href={`/data/study-results/${study}/estimates.csv`} download data-astro-reload>{content.estimates}</a>
+      {study === 'white' && <a href="/data/study-results/white/annual.csv" download data-astro-reload>Annual community records (CSV)</a>}
+      {study === 'detmer' && <a href="/data/study-results/detmer/recovery.csv" download data-astro-reload>Model recovery trajectories (CSV)</a>}
+    </nav>
+    <p class="evidence-source"><a href={`https://doi.org/${content.doi}`}>{content.source}</a> <a href={content.archive}>Data and analysis archive</a>. Source data and code: CC BY 4.0; website calculations and limitations noted above.</p>
+  </div>
+</section>}
+<style>
+  .recent-evidence { background: #fff; color: #293f3b; margin: 32px 0 40px; padding: 24px 20px; min-width: 0; scroll-margin-top: 100px; }
+  .evidence-eyebrow { font-size: 12px; color: #52685b; margin: 0 0 10px; }
+  h3 { font: 400 28px/1.2 Georgia, serif; color: #293f3b; letter-spacing: 0; margin: 0 0 16px; }
+  .recent-evidence p { color: #43594c; font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+  h4 { font: 400 22px/1.3 Georgia, serif; color: #293f3b; margin: 0 0 12px; }
+  header { margin-bottom: 24px; }
+  .evidence-notes { border-top: 1px solid #c6d6ca; margin-top: 24px; padding-top: 24px; }
+  details { border-bottom: 1px solid #d7e2da; }
+  summary { min-height: 44px; padding: 12px 0; font-size: 14px; cursor: pointer; }
+  details p { font-size: 13px; margin: 0 0 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 16px 0; }
+  nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; }
+  a { color: #21665b; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid #317b6d; outline-offset: 3px; }
+  .evidence-source { font-size: 12px; margin-bottom: 0; }
+  .table-scroll { overflow: auto; max-height: 320px; margin-bottom: 16px; }
+  table { border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid #d7e2da; padding: 8px; text-align: left; }
+  @media(max-width: 460px) { .recent-evidence { padding: 20px 10px; } h3 { font-size: 24px; } }
+</style>

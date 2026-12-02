@@ -2,7 +2,14 @@
 import PencilFigure from '@components/shared/PencilFigure.astro';
 interface Props { publicationId?: string; }
 const { publicationId } = Astro.props;
+const recentArtwork: Record<string, { image: string; alt: string; caption: string }> = {
+  'white-2026-pnas-cnd': { image: 'white-2026-kelp-nutrients-pencil', alt: 'Colored-pencil California sheephead and two smaller senorita wrasses among giant kelp', caption: 'California sheephead and senorita wrasses, two species represented in the southern California study materials. The synthesis also includes communities in coral reefs, mangrove creeks, and seagrass beds.' },
+  'detmer-2026-ecolmodel': { image: 'detmer-2026-host-stages-pencil', alt: 'Three Pocillopora colonies of increasing size, with yellowtail damselfish sheltered inside the larger two', caption: 'Small and large coral hosts offer different habitat for resident fish. These stages illustrate the model setting; fish numbers in the drawing are not survey counts. The field data include yellowtail dascyllus, humbug dascyllus, and blue-green chromis.' },
+  'samhouri-2025-plosclim': { image: 'samhouri-2025-hake-pencil', alt: 'Photo-guided colored-pencil Pacific hake with an elongated silver body, two dorsal fins, and a projecting lower jaw', caption: 'Pacific hake, one of the stock-assessment examples in the paper. Its reference-point estimates are shown separately from the generic management scenarios.' },
+};
+const artwork = publicationId ? recentArtwork[publicationId] : undefined;
 ---
+{artwork && <div class="study-drawing"><PencilFigure src={`/images/research/${artwork.image}.jpg`} width={1200} height={800} alt={artwork.alt}>{artwork.caption}</PencilFigure></div>}
 {publicationId === 'vega-2026-biolett' && (
   <div class="study-drawing">
     <PencilFigure src="/images/research/vega-whole-colonies-photo-led-v5.jpg" width={1200} height={600} alt="Two upright, verrucose Pocillopora colonies: three yellowtail damselfish shelter inside the healed colony on the left; the fish-free colony on the right has a conspicuous white open wound">

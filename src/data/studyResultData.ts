@@ -1,6 +1,7 @@
 import vega from './study-results/vega.json';
 import rennick from './study-results/rennick.json';
 import stier from './study-results/stier.json';
+import { recentStudyTables } from './recentStudyData';
 
 export const studyResultData = {
   'vega-2026-healing': {
@@ -25,6 +26,7 @@ export const studyResultData = {
 
 // Column names carry units; downloads always contain the full plotted dataset.
 export const studyResultTables = {
+  ...recentStudyTables,
   vega: {
     observations: vega.points.map(p => ({ coral_id: p.id, wound_size: p.x === 0 ? 'Small' : 'Large', fish_treatment: p.group, tank: p.tank, healing_rate_cm2_per_day: p.y, initial_wound_cm2: p.initial, final_wound_cm2: p.final })),
     estimates: vega.summaries.map(p => ({ wound_size: p.x === 0 ? 'Small' : 'Large', fish_treatment: p.group, n: p.n, mean_healing_rate_cm2_per_day: p.y, ci95_lower_cm2_per_day: p.low, ci95_upper_cm2_per_day: p.high })),

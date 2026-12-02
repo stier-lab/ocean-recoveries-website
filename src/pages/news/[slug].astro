@@ -5,6 +5,8 @@ import ArticleSchema from '@components/seo/ArticleSchema.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
 import PaperInteractive from '@components/interactives/PaperInteractive.astro';
 import StudyIllustration from '@components/news/StudyIllustration.astro';
+import RecentStudyEvidence from '@components/news/RecentStudyEvidence.astro';
+import { recentStudyIds } from '@data/recentStudyData';
 import PublishedResults from '@components/publications/PublishedResults.astro';
 import { studyResultData } from '@data/studyResultData';
 import { posts } from '@data/posts';
@@ -45,7 +47,8 @@ const publication = publications.find(paper => paper.doi && postDoiMap.has(paper
 const takeaway = publication ? storyTakeaways[publication.id] : undefined;
 const keyFindings = takeaway?.points ?? [];
 const hasPublishedResult = Object.values(studyResultData).some(result => result.publicationId === publication?.id);
-const storyLead = hasPublishedResult ? post.storyLead : undefined;
+const hasRecentResult = !!(publication && recentStudyIds[publication.id]);
+const storyLead = hasPublishedResult || hasRecentResult ? post.storyLead : undefined;
 const ProseContainer = storyLead ? 'details' : 'div';
 
 // Get related posts (same tags, excluding current)
@@ -271,9 +274,10 @@ const hasToc = tableOfContents.length > 2; // More than just Citation and Share
             <p class="story-scope">{storyLead.scope}</p>
           </section>}
           <StudyIllustration publicationId={publication?.id} />
+          {hasRecentResult && <RecentStudyEvidence publicationId={publication?.id} />}
           {storyLead && <>
-            <PaperInteractive doiUrl={post.doiUrl} />
-            <PublishedResults publicationId={publication!.id} />
+            {!hasRecentResult && <PaperInteractive doiUrl={post.doiUrl} />}
+            {hasPublishedResult && <PublishedResults publicationId={publication!.id} />}
           </>}
           <!-- Article Content -->
           <ProseContainer class:list={{ 'story-background': storyLead }} id={storyLead ? 'study-background' : undefined}>
