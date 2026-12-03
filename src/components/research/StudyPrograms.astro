@@ -1,5 +1,6 @@
 ---
 import { studyPrograms } from '@data/studyPrograms';
+import { evidenceByPublicationId } from '@data/evidenceStudies';
 import { researchArtwork } from '@data/researchArtwork';
 import { publications } from '@data/publications';
 import { posts } from '@data/posts';
@@ -12,7 +13,7 @@ const papersById = new Map(enrichPublicationsWithImages(publications, posts).map
 const programPapers = (program: (typeof programs)[number]) => program.papers.map(reference => {
   const paper = papersById.get(reference.id);
   if (!paper?.doi) throw new Error(`Missing published paper ${reference.id} for ${program.id}`);
-  return { ...paper, context: reference.context };
+  return { ...paper, context: reference.context, evidenceHref: evidenceByPublicationId.get(paper.id)?.evidenceHref };
 });
 const coral = researchArtwork['coral-reefs']!;
 const kelp = researchArtwork['kelp-forests']!;
@@ -51,6 +52,7 @@ const shortLabels = {
                   <a class="paper-title" href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer">{paper.title}</a>
                   <span class="paper-meta">{paper.journal} &middot; {paper.year}</span>
                   <div class="paper-links">
+                    {paper.evidenceHref && <a class="paper-evidence" href={paper.evidenceHref}>Explore evidence &rarr;</a>}
                     <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer">Paper</a>
                     {paper.newsSlug && <a href={`/news/${paper.newsSlug}`}>Study story</a>}
                     {paper.codeUrl && <a href={paper.codeUrl} target="_blank" rel="noopener noreferrer">Research repository</a>}
@@ -172,6 +174,7 @@ const shortLabels = {
   .paper-meta { margin-top: 5px; }
   .paper-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; font-size: 13px; }
   .paper-links a { padding: 4px 0; }
+  .paper-links .paper-evidence { display: inline-flex; align-items: center; min-height: 44px; }
   figure { margin: 0; min-width: 0; }
   img, video { display: block; width: 100%; height: auto; }
   figcaption { color: #53665e; font-size: 12px; line-height: 1.6; margin-top: 12px; }

@@ -1,32 +1,19 @@
 ---
-import { publications } from '@data/publications';
-import { posts } from '@data/posts';
-import { enrichPublicationsWithImages } from '@utils/publicationImages';
+import { evidenceStudies as studies } from '@data/evidenceStudies';
 import PublishedResults from './PublishedResults.astro';
-
-const papers = enrichPublicationsWithImages(publications, posts);
-const selections = [
-  { id: 'vega-2026-biolett', topic: 'Coral repair', finding: 'Corals with resident damselfishes closed wounds faster in this experiment.', scope: 'Fish presence/absence experiment on wounded Pocillopora fragments; whole colonies illustrate the contrast.', image: 'vega-whole-colonies-photo-led-v5.jpg', alt: 'Upright Pocillopora colonies with prominent verrucae: three fish shelter inside the healed colony, while the colony without fish has an obvious open white wound' },
-  { id: '12', topic: 'Kelp persistence', finding: 'Kelp loss was linked to the balance between estimated urchin grazing demand and kelp supply.', scope: 'Feeding experiments and long-term Southern California records.', image: 'purple-sea-urchin-pencil.jpg', alt: 'Pencil study of a purple sea urchin' },
-  { id: 'stier-osenberg-2025-ele', topic: 'Population regulation', finding: 'The strength of density-dependent mortality varied widely, even among studies of the same fish species.', scope: 'Meta-analysis of 38 nearshore fish species across 56 studies.', image: 'how-we-work-evidence-synthesis-pencil-v2.jpg', alt: 'Conceptual pencil study of studies being combined into a meta-analysis, not this paper’s results' },
-].map(selection => {
-  const paper = papers.find(paper => paper.id === selection.id);
-  if (!paper?.doi) throw new Error(`Missing reading selection ${selection.id}`);
-  return { ...selection, paper };
-});
 ---
 
-<section class="reading-start" aria-labelledby="reading-start-title">
+<section class="reading-start" id="explore-evidence" aria-labelledby="reading-start-title">
   <div class="container">
     <header>
       <p class="reading-eyebrow">Selected studies</p>
-      <h2 id="reading-start-title">Three places to start</h2>
+      <h2 id="reading-start-title">Explore the Evidence</h2>
     </header>
     <div class="reading-grid">
-      {selections.map(({ topic, finding, scope, image, alt, paper }) => (
+      {studies.map(({ topic, type, finding, scope, image, alt, paper, evidenceHref }) => (
         <article class="reading-study" data-publication={paper.id}>
           <img src={`/images/research/${image}`} alt={alt} width="1200" height="800" loading="lazy" />
-          <p class="reading-eyebrow">{topic}</p>
+          <p class="reading-eyebrow">{topic} · {type}</p>
           <h3>{finding}</h3>
           <p class="scope">{scope}</p>
           <details>
@@ -36,6 +23,7 @@ const selections = [
           </details>
           <p class="paper-meta">{paper.journal} · {paper.year}</p>
           <nav aria-label={`${topic} study links`}>
+            <a href={evidenceHref}>Explore evidence &rarr;</a>
             {paper.newsSlug && <a href={`/news/${paper.newsSlug}`}>Study story</a>}
             <a href={`https://doi.org/${paper.doi}`}>Paper</a>
             {paper.pdfUrl && <a href={paper.pdfUrl}>PDF</a>}
@@ -50,7 +38,7 @@ const selections = [
 </section>
 
 <style>
-  .reading-start { background: #fff; padding: 44px 0 36px; color: #293f3b; }
+  .reading-start { background: #fff; padding: 44px 0 36px; color: #293f3b; scroll-margin-top: 100px; }
   header { margin-bottom: 24px; }
   .reading-eyebrow { color: #52675e; font-size: 12px; margin: 0 0 12px; }
   h2 { font: 400 34px/1.2 Georgia, serif; color: #293f3b; margin: 0; letter-spacing: 0; }

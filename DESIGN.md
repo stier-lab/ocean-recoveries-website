@@ -49,6 +49,12 @@ The site uses **two consistent motion motifs** (never more):
 
 ## Color System
 
+### Surface Roles (December 3, 2026)
+
+Reading, artwork, publications, program descriptions, and interactive evidence use white backgrounds with dark green-gray text and teal links. Navigation and the footer retain navy. Photo headers and major conceptual sections (such as alternative states) explicitly opt into navy with `data-surface="ocean"`. Do not alternate navy and white merely to distinguish adjacent content sections; use spacing and fine borders instead.
+
+`src/styles/surfaces.css` defines the current semantic palette. Tailwind colors inherit these tokens from the nearest surface. The older fixed navy values below remain defaults for navigation, the footer, and unpublished experiments, not the default for reading pages.
+
 ### Primary Palette
 
 ```css

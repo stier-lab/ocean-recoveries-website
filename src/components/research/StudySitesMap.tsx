@@ -57,7 +57,7 @@ export default function StudySitesMap() {
   return (
     <div
       style={{
-        background: 'rgba(15, 23, 42, 0.6)',
+        background: 'rgb(var(--surface-rgb, 15 23 42))',
         border: '1px solid rgba(77, 168, 201, 0.15)',
         borderRadius: '1.5rem',
         overflow: 'hidden',
@@ -70,7 +70,7 @@ export default function StudySitesMap() {
           justifyContent: 'center',
           gap: '1rem',
           padding: '1.5rem',
-          background: 'linear-gradient(180deg, rgba(10, 22, 40, 0.8) 0%, rgba(15, 23, 42, 0.4) 100%)',
+          background: 'rgb(var(--surface-card-rgb, 30 41 59))',
           borderBottom: '1px solid rgba(77, 168, 201, 0.1)',
         }}
       >
@@ -85,7 +85,7 @@ export default function StudySitesMap() {
               padding: '0.75rem 1.5rem',
               background: selectedSite.id === site.id
                 ? `rgba(${site.id === 'moorea' ? '249, 115, 22' : '56, 189, 248'}, 0.15)`
-                : 'rgba(0, 0, 0, 0.2)',
+                : 'transparent',
               border: selectedSite.id === site.id
                 ? `1px solid ${site.color}`
                 : '1px solid transparent',
@@ -107,7 +107,7 @@ export default function StudySitesMap() {
               style={{
                 fontSize: '0.875rem',
                 fontWeight: 600,
-                color: '#f1f5f9',
+                color: 'rgb(var(--ink-rgb, 241 245 249))',
               }}
             >
               {site.ecosystem}
@@ -115,7 +115,7 @@ export default function StudySitesMap() {
             <span
               style={{
                 fontSize: '0.75rem',
-                color: 'rgba(241, 245, 249, 0.5)',
+                color: 'rgb(var(--muted-rgb, 148 163 184))',
               }}
             >
               {site.name}
@@ -134,6 +134,7 @@ export default function StudySitesMap() {
       >
         {/* Image */}
         <div
+          data-surface="ocean"
           style={{
             position: 'relative',
             aspectRatio: '16 / 10',
@@ -227,7 +228,7 @@ export default function StudySitesMap() {
               style={{
                 fontSize: '1.75rem',
                 fontWeight: 800,
-                color: '#f1f5f9',
+                color: 'rgb(var(--ink-rgb, 241 245 249))',
                 margin: 0,
                 letterSpacing: '-0.02em',
                 transition: 'opacity 0.15s ease',
@@ -242,7 +243,7 @@ export default function StudySitesMap() {
             style={{
               fontSize: '0.9375rem',
               lineHeight: 1.6,
-              color: 'rgba(241, 245, 249, 0.7)',
+              color: 'rgb(var(--muted-rgb, 148 163 184))',
               margin: 0,
               transition: 'opacity 0.15s ease',
               opacity: isAnimating ? 0.5 : 1,
@@ -254,7 +255,7 @@ export default function StudySitesMap() {
           {/* Failure mode box */}
           <div
             style={{
-              background: 'rgba(0, 0, 0, 0.2)',
+              background: 'rgb(var(--surface-card-rgb, 30 41 59))',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: '0.75rem',
               padding: '1rem',
@@ -284,7 +285,7 @@ export default function StudySitesMap() {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',
-                  color: 'rgba(241, 245, 249, 0.5)',
+                  color: 'rgb(var(--muted-rgb, 148 163 184))',
                 }}
               >
                 Failure Mode
@@ -294,7 +295,7 @@ export default function StudySitesMap() {
               style={{
                 fontSize: '1rem',
                 fontWeight: 700,
-                color: '#f1f5f9',
+                color: 'rgb(var(--ink-rgb, 241 245 249))',
                 margin: '0 0 0.75rem',
               }}
             >
@@ -313,7 +314,7 @@ export default function StudySitesMap() {
                     border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: '0.375rem',
                     fontSize: '0.75rem',
-                    color: 'rgba(241, 245, 249, 0.8)',
+                    color: 'rgb(var(--muted-rgb, 148 163 184))',
                   }}
                 >
                   <svg

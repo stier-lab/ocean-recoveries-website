@@ -1,0 +1,130 @@
+/* Reading, artwork and evidence share one paper surface. Dark surfaces are opt-in. */
+main#main-content[data-surface="paper"] {
+  --ink-rgb: 41 63 59;
+  --ink-2-rgb: 41 63 59;
+  --muted-rgb: 67 83 76;
+  --muted-2-rgb: 82 103 94;
+  --accent-rgb: 33 98 91;
+  --accent-2-rgb: 33 98 91;
+  --surface-rgb: 255 255 255;
+  --surface-card-rgb: 247 249 248;
+  --line-rgb: 197 209 202;
+  --line-2-rgb: 136 157 146;
+  color: rgb(var(--ink-rgb));
+  background: #fff;
+  color-scheme: light;
+}
+
+main#main-content[data-surface="paper"] [data-surface="ocean"] {
+  --ink-rgb: 241 245 249;
+  --ink-2-rgb: 226 232 240;
+  --muted-rgb: 203 213 225;
+  --muted-2-rgb: 148 163 184;
+  --accent-rgb: 77 168 201;
+  --accent-2-rgb: 79 182 165;
+  --surface-rgb: 15 23 42;
+  --surface-card-rgb: 30 41 59;
+  --line-rgb: 51 65 85;
+  --line-2-rgb: 71 85 105;
+  color: rgb(var(--ink-rgb));
+  background-color: #0f172a;
+  color-scheme: dark;
+}
+
+/* Legacy sections used literal navy gradients rather than semantic surface tokens. */
+main#main-content[data-surface="paper"] :is(
+  .page-header, .publications-section, .open-science, .field-sites,
+  .team-section, .alumni-section, .join-section, .funders-section,
+  .section-questions, .section-gallery, .section-fieldsite,
+  .section-publications, .section-news, .section-cta, .cta-card
+) { background: #fff; }
+
+main#main-content[data-surface="paper"] :is(
+  .field-sites-bg, .header-bg, .ambient-bg, .hero-orb, .pillar-orb,
+  .questions-orb, .publications-orb, .cta-orb, .wave-divider, .hero-wave,
+  .wave-transition, .wave-top
+) { display: none; }
+
+main#main-content[data-surface="paper"] :is(h1, h2, h3, h4, h5, h6, summary, dt, strong) {
+  color: rgb(var(--ink-rgb));
+}
+main#main-content[data-surface="paper"] :is(p, li, dd, figcaption, blockquote) {
+  color: rgb(var(--muted-rgb));
+}
+
+main#main-content[data-surface="paper"] :is(
+  .header-description, .stat-value, .stat-label, .stat-number,
+  .hero-subtitle, .hero-description, .cta-title, .cta-text,
+  .story-scope, .story-finding, .content-heading, .content-bold,
+  .funders-eyebrow, .funders-thesis, .funders-note,
+  .section-number, .reading-meta, .meta-separator
+) { color: rgb(var(--muted-rgb)); }
+
+main#main-content[data-surface="paper"] :is(
+  .site-card, .team-card, .alumni-card, .join-card,
+  .publication-card, .question-card, .finding-card, .news-card,
+  .partner-card, .support-card, .resource-card, .cta-content, .stat-card
+) { background: rgb(var(--surface-card-rgb)); border-color: rgb(var(--line-rgb)); }
+
+main#main-content[data-surface="paper"] :is(.cta-title, .join-title, .placeholder-name, .team-name) {
+  color: rgb(var(--ink-rgb));
+}
+
+/* These tool panels previously relied on white labels over a navy page. */
+main#main-content[data-surface="paper"] :is(
+  .pi, .pi-verdict, .di-track, .di-grid-wrap, .di-curve-svg,
+  .cr-grid-wrap, .ds-coral, .cw-panel figcaption
+) { background: #fff; border-color: #c5d1ca; }
+main#main-content[data-surface="paper"] :is(
+  .pi-title, .pi-field-top, .pi-field-top label, .pi-field-top output,
+  .pi-hint, .pi-note, .di-row-label, .di-val, .di-scale, .di-metric,
+  .di-grid-key, .di-legend, .cw-label, .cw-stat, .cr-of,
+  .ps-headline, .ps-list a, .ds-lab, .ds-share, .ds-marks,
+  .ec-row-head, .ec-count, .ec-axis, .ec-tip, .va-head, .va-n,
+  .va-key, .dc-num, .dc-cap, .dc-ends, .ws-key, .ws-ends, .ws-meter
+) { color: #43534c; }
+main#main-content[data-surface="paper"] :is(.pi-seg button, .ps-list a) { color: #21625b; border-color: #889d92; }
+main#main-content[data-surface="paper"] .pi-seg button[aria-pressed="true"] { color: #fff; background: #21625b; border-color: #21625b; }
+main#main-content[data-surface="paper"] :is(.di-axis, .vp-tick, .vp-group, .ws-ax) { fill: #43534c; }
+main#main-content[data-surface="paper"] :is(.di-ci, .di-ci::before, .di-ci::after, .dc-host) { background: #293f3b; }
+main#main-content[data-surface="paper"] .ws-total { stroke: #293f3b; }
+main#main-content[data-surface="paper"] .ws-k-tot::before { border-color: #293f3b; }
+
+main#main-content[data-surface="paper"] :is(.hero-title-gradient, .gradient-text) {
+  -webkit-text-fill-color: currentColor;
+}
+main#main-content[data-surface="paper"] .btn-primary { color: #fff; }
+
+main#main-content[data-surface="paper"] :is(
+  .sites-headline-emphasis, .team-headline-emphasis, .lter-text, .diff-text,
+  .site-location, .site-badge, .site-cta, .lter-link, .role-text,
+  .funder-name, .funder-note, .outcome-label, .status-title, .status-message,
+  .status-note, .opp-badge, .faq-question, .faq-answer, .testimonial-quote,
+  .header-eyebrow, .pi-eyebrow, .ps-eyebrow, .ps-n,
+  .ec-ax-closed, .vp-key, .vp-k, .kd-ticks, .ws-meter output
+) { color: rgb(var(--muted-rgb)); }
+
+main#main-content[data-surface="paper"] :is(.site-content, .ps-list, .approach-visual-labels) span {
+  color: inherit;
+}
+main#main-content[data-surface="paper"] :is(.hero-title-gradient, .gradient-text) { color: rgb(var(--ink-rgb)); }
+main#main-content[data-surface="paper"] :is(.secondary-tag, .card-tag, .card-action, .action-pdf, .action-doi) { color: #21625b; }
+main#main-content[data-surface="paper"] .oa-badge { color: #14532d; background: #dcfce7; }
+main#main-content[data-surface="paper"] [class~="bg-navy-deep/80"] { color: rgb(var(--ink-rgb)); }
+
+main#main-content[data-surface="paper"] :is(
+  .preview-name, .preview-role, .team-preview-more, .funders-label,
+  .funder-abbrev, .funder-full, .cost-item, .cost-deliverables,
+  .cost-deliverables-label, .fieldsite-btn, .share-btn, .related-oa
+) { color: rgb(var(--muted-rgb)); }
+main#main-content[data-surface="paper"] :is(.ec-fish .ec-row-head, .va-fish .va-head) span:first-child { color: #21625b; }
+main#main-content[data-surface="paper"] .cost-deliverables span { color: inherit; }
+main#main-content[data-surface="paper"] :is(.di-curve-svg, .vp-svg, .ws-svg) line[stroke^="rgba(255"] { stroke: #c5d1ca; }
+main#main-content[data-surface="paper"] :is(.di-dot:not(.on), .cr-dot:not(.is-on), .va-k-clean::before) { background: #c5d1ca; }
+main#main-content[data-surface="paper"] .va.go .va-cell:not(.alg) { background: #c5d1ca; }
+main#main-content[data-surface="paper"] .ec-lane { background: linear-gradient(90deg, #f0f4f1 0 80%, #dfe8e2 80%); }
+main#main-content[data-surface="paper"] .ec-dot:not(.closed) { background: #52675e; }
+main#main-content[data-surface="paper"] :is(.ec-dot:hover, .ec-dot:focus-visible, .ec-dot.on) { outline-color: #293f3b; }
+main#main-content[data-surface="paper"] :is(.dc-host span, .cr-big) { color: #293f3b; }
+main#main-content[data-surface="paper"] .role-badge { background: #fff; border-color: #c5d1ca; }
+main#main-content[data-surface="paper"] .fieldsite-btn:hover { color: #fff; background: #21625b; }

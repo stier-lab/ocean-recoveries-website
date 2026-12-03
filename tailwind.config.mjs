@@ -6,31 +6,31 @@ export default {
       colors: {
         // Navy-based color palette
         ink: {
-          DEFAULT: '#f1f5f9',  // Light text on dark bg
-          2: '#e2e8f0',
+          DEFAULT: 'rgb(var(--ink-rgb, 241 245 249) / <alpha-value>)',
+          2: 'rgb(var(--ink-2-rgb, 226 232 240) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: '#94a3b8',  // Muted text on dark bg
-          2: '#64748b',
+          DEFAULT: 'rgb(var(--muted-rgb, 148 163 184) / <alpha-value>)',
+          2: 'rgb(var(--muted-2-rgb, 100 116 139) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#4DA8C9',  // Desaturated ocean blue (was #38bdf8)
-          2: '#4FB6A5',        // Desaturated teal (was #2dd4bf)
+          DEFAULT: 'rgb(var(--accent-rgb, 77 168 201) / <alpha-value>)',
+          2: 'rgb(var(--accent-2-rgb, 79 182 165) / <alpha-value>)',
           warm: '#ff6f5b',     // Coral/warm accent
         },
         surface: {
-          DEFAULT: '#0f172a',  // Dark navy background
-          card: '#1e293b',     // Slightly lighter card bg
+          DEFAULT: 'rgb(var(--surface-rgb, 15 23 42) / <alpha-value>)',
+          card: 'rgb(var(--surface-card-rgb, 30 41 59) / <alpha-value>)',
         },
         line: {
-          DEFAULT: '#334155',  // Border/line color
-          2: '#475569',
+          DEFAULT: 'rgb(var(--line-rgb, 51 65 85) / <alpha-value>)',
+          2: 'rgb(var(--line-2-rgb, 71 85 105) / <alpha-value>)',
         },
         // Semantic background colors (flattened for opacity support)
-        'navy-deep': '#0b2545',    // Deepest navy (bg-primary)
-        'navy-dark': '#0f172a',    // Dark slate (bg-secondary)
-        'navy-card': '#1e293b',    // Card background
-        'navy-highlight': '#1e3a5f', // Highlighted sections
+        'navy-deep': 'rgb(var(--surface-rgb, 11 37 69) / <alpha-value>)',
+        'navy-dark': 'rgb(var(--surface-rgb, 15 23 42) / <alpha-value>)',
+        'navy-card': 'rgb(var(--surface-card-rgb, 30 41 59) / <alpha-value>)',
+        'navy-highlight': 'rgb(var(--surface-rgb, 30 58 95) / <alpha-value>)',
       },
       fontFamily: {
         sans: [

@@ -24,7 +24,7 @@ const isActive = (href: string) => {
 <header
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
   id="nav-header"
-  data-transparent="true"
+  data-transparent="false"
 >
   <nav class="container flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
     <!-- Logo -->
@@ -336,9 +336,11 @@ const isActive = (href: string) => {
     @apply text-accent;
   }
 
-  /* Glassmorphism when scrolled */
+  #nav-header { background: #0f172a; border-bottom: 1px solid #334155; }
+
+  /* Keep navigation legible over both paper and photo surfaces. */
   #nav-header.scrolled {
-    @apply bg-surface/80 backdrop-blur-lg shadow-sm;
+    @apply bg-surface shadow-sm;
   }
 
   #nav-header.scrolled .nav-logo-text {

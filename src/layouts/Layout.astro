@@ -7,6 +7,7 @@ import OrganizationSchema from '@components/seo/OrganizationSchema.astro';
 import WebsiteSchema from '@components/seo/WebsiteSchema.astro';
 import '@styles/global.css';
 import '@styles/editorial.css';
+import '@styles/surfaces.css';
 
 interface Props {
   title: string;
@@ -131,7 +132,7 @@ const absoluteImage = image.startsWith('http') ? image : new URL(image, Astro.si
 
     <Nav transition:persist />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="flex-1" data-surface={!Astro.url.pathname.startsWith('/experiments/') ? 'paper' : undefined}>
       <slot />
     </main>
 

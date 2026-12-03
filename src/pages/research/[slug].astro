@@ -4,6 +4,7 @@ import Breadcrumbs from '@components/layout/Breadcrumbs.astro';
 import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
 import { researchThemes } from '@data/research';
 import StudyPrograms from '@components/research/StudyPrograms.astro';
+import StudyEvidenceLinks from '@components/research/StudyEvidenceLinks.astro';
 import ResearchPlaces from '@components/research/ResearchPlaces.astro';
 import ResilienceLandscape from '@components/research/ResilienceLandscape.astro';
 import { publications } from '@data/publications';
@@ -80,7 +81,7 @@ const isCoral = theme.slug === 'coral-reefs';
   <!-- ============================================
        HERO SECTION - Cinematic Full Viewport
        ============================================ -->
-  <section class="hero-section">
+  <section class="hero-section" data-surface="ocean">
     <!-- Background Media -->
     <div class="hero-media">
       <img
@@ -171,7 +172,7 @@ const isCoral = theme.slug === 'coral-reefs';
   </section>
 
   {!isCoral && (
-    <section class="kelp-states" id="alternative-states" aria-labelledby="kelp-states-title">
+    <section class="kelp-states" id="alternative-states" aria-labelledby="kelp-states-title" data-surface="ocean">
       <div class="container">
         <header class="kelp-states-header">
           <p class="kelp-states-eyebrow">Alternative states</p>
@@ -198,6 +199,7 @@ const isCoral = theme.slug === 'coral-reefs';
   )}
 
   <StudyPrograms slug={theme.slug} />
+  <StudyEvidenceLinks ids={isCoral ? ['vega-2026-biolett', 'detmer-2026-ecolmodel'] : ['white-2026-pnas-cnd', '12']} />
 
   <!-- ============================================
        KEY FINDINGS SECTION

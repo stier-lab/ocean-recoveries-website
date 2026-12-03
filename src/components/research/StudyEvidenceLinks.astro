@@ -1,0 +1,43 @@
+---
+import { evidenceStudies } from '@data/evidenceStudies';
+interface Props { ids: string[]; title?: string }
+const { ids, title = 'Explore the evidence' } = Astro.props;
+const studies = ids.map(id => {
+  const study = evidenceStudies.find(study => study.id === id);
+  if (!study) throw new Error(`Unknown evidence study: ${id}`);
+  return study;
+});
+---
+<section class="evidence-links" id="study-evidence" aria-label={title}>
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="study-list">
+      {studies.map(study => <article>
+        <img src={`/images/research/${study.image}`} alt={study.alt} width="1200" height="800" loading="lazy" />
+        <div>
+          <p class="study-type">{study.type} · {study.paper.year}</p>
+          <h3><a href={study.evidenceHref}>{study.finding}</a></h3>
+          <p>{study.scope}</p>
+          <a class="evidence-action" href={study.evidenceHref}>Explore the evidence <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>)}
+    </div>
+    <a class="evidence-action" href="/publications#explore-evidence">All six featured studies <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+<style>
+  .evidence-links { background: #fff; color: #293f3b; padding: 40px 0; scroll-margin-top: 100px; }
+  h2 { color: #293f3b; font: 400 30px/1.2 Georgia, serif; margin: 0 0 24px; letter-spacing: 0; }
+  .study-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  article { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; border-top: 1px solid #c5d1ca; padding-top: 20px; }
+  img { width: 100%; height: 100px; object-fit: contain; }
+  h3 { color: #293f3b; font: 400 22px/1.35 Georgia, serif; margin: 8px 0; letter-spacing: 0; }
+  p { font-size: 14px; line-height: 1.6; color: #43534c; margin: 8px 0; }
+  .study-type { font-size: 12px; margin-top: 0; }
+  a { color: #21625b; text-underline-offset: 4px; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .evidence-action { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; text-decoration: underline; }
+  a:focus-visible { outline: 3px solid #328278; outline-offset: 4px; }
+  @media(max-width: 767px) { .study-list { grid-template-columns: minmax(0, 1fr); } article { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; } h3 { font-size: 20px; } }
+</style>

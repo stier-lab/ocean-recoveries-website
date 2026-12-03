@@ -38,6 +38,7 @@ export const studyPrograms: Record<string, StudyProgram[]> = {
       location: 'Mo\u2018orea, French Polynesia',
       link: { href: '/news/how-coral-associated-fish-help-corals-grow-and-recover', label: 'Read our published synthesis' },
       papers: [
+        { id: 'detmer-2026-ecolmodel', context: 'Host choice, coral occupancy, and damselfish population dynamics' },
         { id: '5', context: 'Measuring branching corals and their residents' },
         { id: '1', context: 'Review of fish services to corals' },
         { id: '2', context: 'Coral-associated animals and resilience' },

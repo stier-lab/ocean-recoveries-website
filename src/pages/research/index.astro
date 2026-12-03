@@ -4,6 +4,7 @@ import ResilienceLandscape from '@components/research/ResilienceLandscape.astro'
 import CoralHealingPhotos from '@components/research/CoralHealingPhotos.astro';
 import ResearchPlaces from '@components/research/ResearchPlaces.astro';
 import StudySitesMap from '@components/research/StudySitesMap';
+import StudyEvidenceLinks from '@components/research/StudyEvidenceLinks.astro';
 import { studyPrograms } from '@data/studyPrograms';
 import { researchArtwork } from '@data/researchArtwork';
 
@@ -61,7 +62,7 @@ const systems = [
     </div>
   </section>
 
-  <section id="resilience" class="resilience-section" aria-labelledby="resilience-title">
+  <section id="resilience" class="resilience-section" aria-labelledby="resilience-title" data-surface="ocean">
     <div class="container">
       <header class="section-heading">
         <p class="eyebrow">A shared question</p>
@@ -82,6 +83,8 @@ const systems = [
       </ResilienceLandscape>
     </div>
   </section>
+
+  <StudyEvidenceLinks ids={['samhouri-2025-plosclim']} title="Evidence for management decisions" />
 
   <section class="supporting-research">
     <div class="container">

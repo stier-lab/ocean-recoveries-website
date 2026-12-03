@@ -1,6 +1,7 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import WaveDivider from '@components/shared/WaveDivider.astro';
+import FeaturedEvidence from '@components/research/FeaturedEvidence.astro';
 import { posts } from '@data/posts';
 import { currentTeam } from '@data/team';
 import { publications } from '@data/publications';
@@ -27,7 +28,7 @@ const formatDate = formatSiteDate;
   keywords={['Ocean Recoveries Lab', 'coral reef research', 'kelp forest ecology', 'marine conservation', 'UC Santa Barbara', 'Adrian Stier', 'ecosystem resilience', 'restoration ecology']}
 >
   <!-- Hero Section - Simplified & More Impactful -->
-  <section class="hero">
+  <section class="hero" data-surface="ocean">
     <div class="hero-media">
       <div class="hero-image" style="background-image: url('/images/coral-reef-panorama-anthias-fish.jpeg');"></div>
       <div class="hero-overlay"></div>
@@ -130,6 +131,8 @@ const formatDate = formatSiteDate;
       </article>
     </div>
   </section>
+
+  <FeaturedEvidence />
 
   <section id="approach" class="approach-section" aria-labelledby="approach-title">
     <div class="container">

@@ -1,0 +1,30 @@
+---
+import { evidenceByPublicationId } from '@data/evidenceStudies';
+const study = evidenceByPublicationId.get('white-2026-pnas-cnd')!;
+---
+<section class="featured-evidence" id="featured-evidence" aria-labelledby="featured-evidence-title">
+  <div class="container feature-layout">
+    <img src={`/images/research/${study.image}`} alt={study.alt} width="1200" height="800" loading="lazy" />
+    <div>
+      <p class="eyebrow">Featured study · PNAS · {study.paper.year}</p>
+      <h2 id="featured-evidence-title">{study.finding}</h2>
+      <p>{study.scope}</p>
+      <nav aria-label="Featured study links">
+        <a href={study.evidenceHref}>Explore the evidence <span aria-hidden="true">&rarr;</span></a>
+        <a href="/publications#explore-evidence">All featured studies</a>
+      </nav>
+    </div>
+  </div>
+</section>
+<style>
+  .featured-evidence { padding: 44px 0; background: #fff; color: #293f3b; scroll-margin-top: 100px; }
+  .feature-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+  h2 { color: #293f3b; font: 400 34px/1.2 Georgia, serif; margin: 12px 0 18px; letter-spacing: 0; }
+  p { font-size: 16px; line-height: 1.65; color: #43534c; }
+  .eyebrow { font-size: 12px; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: #21625b; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+  a:focus-visible { outline: 3px solid #328278; outline-offset: 4px; }
+  @media(max-width: 767px) { .feature-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } h2 { font-size: 28px; } img { max-height: 240px; } }
+</style>
