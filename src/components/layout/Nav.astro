@@ -1,585 +1,209 @@
 ---
-const currentPath = Astro.url.pathname;
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/research', label: 'Research', hasDropdown: true },
-  { href: '/people', label: 'People' },
+const primaryLinks = [
   { href: '/publications', label: 'Publications' },
-  { href: '/news', label: 'News' },
-  { href: '/join', label: 'Join' },
+  { href: '/people', label: 'People' },
+  { href: '/news', label: 'Stories' },
+  { href: '/join', label: 'Join the lab' },
 ];
-
-const researchDropdownItems = [
-  { href: '/research/coral-reefs', label: 'Coral Reefs', iconType: 'coral' },
-  { href: '/research/kelp-forests', label: 'Kelp Forests', iconType: 'kelp' },
+const researchLinks = [
+  { href: '/research', label: 'Research overview' },
+  { href: '/research/coral-reefs', label: 'Coral reefs' },
+  { href: '/research/kelp-forests', label: 'Kelp forests' },
 ];
-
-const isActive = (href: string) => {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
-};
+const mobileGroups = [
+  { title: 'Research', links: researchLinks },
+  { title: 'Evidence', links: [
+    { href: '/publications#explore-evidence', label: 'Explore the evidence' },
+    { href: '/publications', label: 'Publications' },
+    { href: '/news', label: 'Study stories' },
+  ] },
+  { title: 'The lab', links: [
+    { href: '/people', label: 'People' },
+    { href: '/join', label: 'Join the lab' },
+  ] },
+];
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-  id="nav-header"
-  data-transparent="false"
->
-  <nav class="container flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
-    <!-- Logo -->
-    <a
-      href="/"
-      class="nav-logo flex items-center gap-2 text-ink font-black text-lg md:text-xl no-underline hover:no-underline transition-colors"
-    >
-      <svg class="nav-wave-icon w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path
-          class="wave-path"
-          d="M2 20c4-4 6-2 10 0s6 4 10 0 6-4 10 0"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          fill="none"
-        />
-        <path
-          class="wave-path wave-path-2"
-          d="M2 14c4-4 6-2 10 0s6 4 10 0 6-4 10 0"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          fill="none"
-          opacity="0.5"
-        />
+<header id="nav-header">
+  <nav class="container nav-row" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Ocean Recoveries home">
+      <svg class="nav-wave-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 20c4-4 6-2 10 0s6 4 10 0 6-4 10 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M2 14c4-4 6-2 10 0s6 4 10 0 6-4 10 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".5" />
       </svg>
       <span class="nav-logo-text">Ocean Recoveries</span>
     </a>
-
-    <!-- Desktop Navigation -->
-    <div class="hidden md:flex items-center gap-1">
-      {navLinks.map((link) => (
-        link.hasDropdown ? (
-          <!-- Research link with dropdown -->
-          <div class="nav-dropdown-container relative">
-            <a
-              href={link.href}
-              class:list={[
-                'nav-link relative px-3 py-2 text-sm font-semibold no-underline transition-colors duration-200 flex items-center gap-1',
-                isActive(link.href)
-                  ? 'text-accent'
-                  : 'text-ink/80 hover:text-accent',
-              ]}
-              aria-current={isActive(link.href) ? 'page' : undefined}
-              aria-haspopup="true"
-            >
-              {link.label}
-              <svg class="nav-dropdown-arrow w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-              <span class="nav-underline" />
-            </a>
-            <!-- Dropdown menu -->
-            <div class="nav-dropdown">
-              <div class="nav-dropdown-content">
-                {researchDropdownItems.map((item) => (
-                  <a
-                    href={item.href}
-                    class:list={[
-                      'nav-dropdown-item',
-                      isActive(item.href) ? 'active' : '',
-                    ]}
-                  >
-                    {item.iconType === 'coral' ? (
-                      <svg class="nav-dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M12 3v4m0 0c-2 0-4 2-4 4s2 4 2 6c0 1-1 2-2 3m4-13c2 0 4 2 4 4s-2 4-2 6c0 1 1 2 2 3m-4-13c0 2 0 4-2 6m2-6c0 2 0 4 2 6" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    ) : (
-                      <svg class="nav-dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M12 3c0 3-2 5-2 8s2 5 2 8m0-16c0 3 2 5 2 8s-2 5-2 8m-4-12c1 2 3 3 4 3m-4 6c1-2 3-3 4-3m4-6c-1 2-3 3-4 3m4 6c-1-2-3-3-4-3" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    )}
-                    <span>{item.label}</span>
-                  </a>
-                ))}
-                <div class="nav-dropdown-divider" />
-                <a href="/research" class="nav-dropdown-item nav-dropdown-all">
-                  <span>View All Research</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        ) : link.label === 'Join' ? (
-          <a
-            href={link.href}
-            class:list={[
-              'nav-link-cta ml-1 px-4 py-1.5 text-sm font-bold no-underline transition-all duration-200 rounded-full',
-              isActive(link.href)
-                ? 'bg-accent text-white'
-                : 'bg-accent/10 text-accent border border-accent/30 hover:bg-accent hover:text-white hover:border-accent',
-            ]}
-            aria-current={isActive(link.href) ? 'page' : undefined}
-          >
-            {link.label}
-          </a>
-        ) : (
-          <a
-            href={link.href}
-            class:list={[
-              'nav-link relative px-3 py-2 text-sm font-semibold no-underline transition-colors duration-200',
-              isActive(link.href)
-                ? 'text-accent'
-                : 'text-ink/80 hover:text-accent',
-            ]}
-            aria-current={isActive(link.href) ? 'page' : undefined}
-          >
-            {link.label}
-            <span class="nav-underline" />
-          </a>
-        )
-      ))}
-
-      <!-- Search Button - icon only, subtle -->
-      <button
-        type="button"
-        class="nav-search-btn nav-search-trigger ml-2 w-11 h-11 inline-flex items-center justify-center rounded-full transition-all"
-        aria-label="Open site search"
-        title="Search (⌘K)"
-        id="nav-search-btn"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </button>
+    <div class="desktop-links">
+      <details class="research-menu">
+        <summary>Research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+        <nav class="research-dropdown" aria-label="Research navigation">
+          {researchLinks.map(link => <a href={link.href}>{link.label}</a>)}
+        </nav>
+      </details>
+      {primaryLinks.map(link => <a href={link.href} class:list={['nav-link', { 'join-link': link.href === '/join' }]}>{link.label}</a>)}
     </div>
-
-    <!-- Mobile Controls -->
-    <div class="md:hidden flex items-center gap-1">
-      <button
-        type="button"
-        class="nav-search-btn nav-search-trigger mobile-nav-control w-11 h-11 inline-flex items-center justify-center rounded-full transition-all"
-        aria-label="Open site search"
-        title="Search"
-        id="mobile-nav-search-btn"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+    <div class="nav-controls">
+      <button type="button" class="nav-search-trigger" aria-label="Open site search" title="Search" id="nav-search-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" /></svg>
       </button>
-
-      <!-- Mobile Menu Button -->
-      <button
-        type="button"
-        class="mobile-nav-control w-11 h-11 -mr-2 inline-flex items-center justify-center rounded-full text-ink transition-all"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        id="mobile-menu-button"
-      >
-        <svg
-          class="w-6 h-6 hamburger-icon"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-            class="hamburger-lines"
-          />
-        </svg>
-        <svg
-          class="w-6 h-6 close-icon hidden"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-button">
+        <svg class="hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-width="2" /></svg>
+        <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke-linecap="round" stroke-width="2" /></svg>
       </button>
     </div>
   </nav>
-
-  <!-- Mobile Menu -->
-  <div
-    id="mobile-menu"
-    class="md:hidden fixed inset-0 top-16 bg-surface/95 backdrop-blur-lg transform translate-x-full transition-transform duration-300 ease-spring"
-    aria-hidden="true"
-  >
-    <nav class="container py-8 flex flex-col gap-2" aria-label="Mobile navigation">
-      {navLinks.map((link, index) => (
-        <a
-          href={link.href}
-          class:list={[
-            'mobile-nav-link py-3 px-4 text-lg font-semibold no-underline rounded-xl transition-all duration-200',
-            'opacity-0 translate-x-4',
-            isActive(link.href)
-              ? 'text-accent bg-accent/10'
-              : 'text-ink hover:bg-line/50',
-          ]}
-          style={`transition-delay: ${index * 50}ms`}
-          aria-current={isActive(link.href) ? 'page' : undefined}
-        >
-          {link.label}
-        </a>
-      ))}
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav class="container mobile-menu-groups" aria-label="Mobile navigation">
+      {mobileGroups.map(group => <div class="mobile-group">
+        <p>{group.title}</p>
+        <ul>{group.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+      </div>)}
     </nav>
   </div>
 </header>
-
-<!-- Spacer for fixed header -->
-<div class="h-16 md:h-20"></div>
+<div class="nav-spacer" aria-hidden="true"></div>
 
 <style>
-  /* Wave icon animation */
-  .nav-wave-icon {
-    @apply text-accent transition-transform duration-300;
+  #nav-header { position: fixed; inset: 0 0 auto; z-index: 50; background: #0f172a; color: #f1f5f9; border-bottom: 1px solid #334155; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .nav-logo { display: inline-flex; align-items: center; gap: 8px; color: #f1f5f9; font-size: 18px; font-weight: 800; text-decoration: none; white-space: nowrap; min-height: 44px; }
+  .nav-wave-icon { width: 26px; height: 26px; flex-shrink: 0; color: #4da8c9; }
+  .desktop-links { display: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #76c8e5; outline-offset: 3px; }
+  .nav-controls { display: flex; gap: 2px; flex-shrink: 0; }
+  button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 4px; background: transparent; color: #e2e8f0; cursor: pointer; }
+  button:hover { background: #1e293b; }
+  button svg { width: 22px; height: 22px; }
+  .close-icon { display: none; }
+  button[aria-expanded="true"] .close-icon { display: block; }
+  button[aria-expanded="true"] .hamburger-icon { display: none; }
+  .mobile-menu { position: fixed; inset: 64px 0 0; background: #0f172a; overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu-groups { padding-top: 20px; padding-bottom: 32px; }
+  .mobile-group + .mobile-group { margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155; }
+  .mobile-group p { margin: 0 0 6px; font-size: 12px; color: #a8bac7; }
+  .mobile-group ul { list-style: none; padding: 0; margin: 0; }
+  .mobile-group a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; color: #f1f5f9; text-decoration: none; font-size: 18px; }
+  .mobile-group a:hover, .mobile-group a[aria-current] { color: #76c8e5; text-decoration: underline; text-underline-offset: 5px; }
+  .nav-spacer { height: 64px; }
+  @media(min-width: 768px) { .nav-row, .nav-spacer { height: 80px; } .mobile-menu { top: 80px; } }
+  @media(min-width: 1024px) {
+    .nav-row { gap: 12px; }
+    .nav-logo { font-size: 20px; }
+    .desktop-links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+    .desktop-links > a, summary { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 12px; font-size: 14px; font-weight: 600; color: #e2e8f0; text-decoration: none; white-space: nowrap; }
+    .desktop-links > a:hover, .desktop-links a[aria-current], summary[data-active] { color: #76c8e5; }
+    .desktop-links .join-link { border: 1px solid #526573; border-radius: 4px; margin-left: 10px; }
+    .research-menu { position: relative; }
+    summary { cursor: pointer; list-style: none; gap: 6px; }
+    summary::-webkit-details-marker { display: none; }
+    summary svg { width: 14px; height: 14px; }
+    details[open] summary svg { transform: rotate(180deg); }
+    .research-dropdown { display: grid; position: absolute; top: calc(100% + 8px); left: 0; width: 220px; padding: 8px; border: 1px solid #526573; border-radius: 4px; background: #0f172a; box-shadow: 0 8px 24px #0003; }
+    .research-dropdown a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; color: #e2e8f0; font-size: 14px; text-decoration: none; }
+    .research-dropdown a:hover, .research-dropdown a[aria-current] { background: #1e293b; color: #76c8e5; }
+    .mobile-menu-toggle, .mobile-menu { display: none; }
   }
-
-  .nav-logo:hover .nav-wave-icon {
-    @apply text-accent-2;
-  }
-
-  .wave-path {
-    stroke-dasharray: 60;
-    stroke-dashoffset: 0;
-  }
-
-  .nav-logo:hover .wave-path {
-    animation: wave-flow 1s ease-in-out infinite;
-  }
-
-  .nav-logo:hover .wave-path-2 {
-    animation: wave-flow 1s ease-in-out infinite;
-    animation-delay: 0.15s;
-  }
-
-  @keyframes wave-flow {
-    0%, 100% {
-      stroke-dashoffset: 0;
-    }
-    50% {
-      stroke-dashoffset: 20;
-    }
-  }
-
-  /* Animated underline for nav links */
-  .nav-underline {
-    @apply absolute bottom-0 left-3 right-3 h-0.5 bg-accent rounded-full;
-    @apply origin-left scale-x-0 transition-transform duration-300;
-  }
-
-  .nav-link:hover .nav-underline,
-  .nav-link[aria-current="page"] .nav-underline {
-    @apply scale-x-100;
-  }
-
-  /* Dropdown container */
-  .nav-dropdown-container {
-    @apply relative;
-  }
-
-  .nav-dropdown {
-    @apply absolute top-full left-1/2 -translate-x-1/2 pt-2;
-    @apply opacity-0 invisible pointer-events-none;
-    @apply transition-all duration-200;
-  }
-
-  .nav-dropdown-container:hover .nav-dropdown,
-  .nav-dropdown-container:focus-within .nav-dropdown {
-    @apply opacity-100 visible pointer-events-auto;
-  }
-
-  .nav-dropdown-container:hover .nav-dropdown-arrow {
-    @apply rotate-180;
-  }
-
-  .nav-dropdown-content {
-    @apply bg-surface-card border border-line rounded-xl p-2 min-w-[200px];
-    @apply shadow-xl;
-  }
-
-  .nav-dropdown-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg;
-    @apply text-sm font-medium text-ink/80 no-underline;
-    @apply transition-colors duration-150;
-  }
-
-  .nav-dropdown-item:hover,
-  .nav-dropdown-item.active {
-    @apply bg-accent/10 text-accent;
-  }
-
-  .nav-dropdown-icon {
-    @apply w-5 h-5 flex-shrink-0;
-  }
-
-  .nav-dropdown-divider {
-    @apply h-px bg-line my-2;
-  }
-
-  .nav-dropdown-all {
-    @apply justify-between text-muted text-xs;
-  }
-
-  .nav-dropdown-all:hover {
-    @apply text-accent;
-  }
-
-  #nav-header { background: #0f172a; border-bottom: 1px solid #334155; }
-
-  /* Keep navigation legible over both paper and photo surfaces. */
-  #nav-header.scrolled {
-    @apply bg-surface shadow-sm;
-  }
-
-  #nav-header.scrolled .nav-logo-text {
-    @apply text-ink;
-  }
-
-  /* Transparent state (over hero) - subtle scrim for legibility */
-  #nav-header[data-transparent="true"]:not(.scrolled) {
-    background: linear-gradient(
-      180deg,
-      rgba(8, 15, 25, 0.6) 0%,
-      rgba(8, 15, 25, 0.3) 60%,
-      transparent 100%
-    );
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-logo-text,
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link {
-    @apply text-white/90;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-wave-icon {
-    @apply text-white/80;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-logo:hover .nav-wave-icon {
-    @apply text-white;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link:hover {
-    @apply text-white;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link.text-accent {
-    @apply text-accent-2 font-bold;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-underline {
-    @apply bg-white;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .mobile-nav-control {
-    @apply text-white;
-  }
-
-  /* Highlight button in transparent state */
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link-highlight {
-    @apply bg-white/15 text-white border-white/30;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link-highlight:hover {
-    @apply bg-white/25 text-white border-white/50;
-  }
-
-  /* Mobile menu open state */
-  #mobile-menu.open {
-    @apply translate-x-0;
-  }
-
-  #mobile-menu.open .mobile-nav-link {
-    @apply opacity-100 translate-x-0;
-  }
-
-  /* Icon toggle */
-  #mobile-menu-button[aria-expanded="true"] .hamburger-icon {
-    @apply hidden;
-  }
-
-  #mobile-menu-button[aria-expanded="true"] .close-icon {
-    @apply block;
-  }
-
-  /* Join CTA button */
-  .nav-link-cta {
-    @apply shadow-sm;
-  }
-
-  .nav-link-cta:hover {
-    @apply shadow-md;
-    transform: translateY(-1px);
-  }
-
-  /* Transparent state Join CTA */
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link-cta {
-    @apply bg-white/15 text-white border-white/30;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-link-cta:hover {
-    @apply bg-white text-navy-deep border-white;
-  }
-
-  /* Search button - subtle icon only */
-  .nav-search-btn {
-    @apply text-ink/50;
-  }
-
-  .nav-search-btn:hover {
-    @apply text-accent bg-accent/10;
-  }
-
-  /* Transparent state search button */
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-search-btn {
-    @apply text-white/50;
-  }
-
-  #nav-header[data-transparent="true"]:not(.scrolled) .nav-search-btn:hover {
-    @apply text-white bg-white/15;
-  }
-
-  /* Reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .wave-path,
-    .nav-logo:hover .wave-path,
-    .nav-logo:hover .wave-path-2 {
-      animation: none;
-    }
-
-    .nav-underline {
-      @apply transition-none;
-    }
-  }
+  @media(max-width: 360px) { .nav-row { gap: 6px; } .nav-logo { font-size: 16px; gap: 6px; } .nav-wave-icon { width: 22px; height: 22px; } }
 </style>
 
 <script>
-  // Store cleanup function to prevent event listener accumulation across view transitions
-  let navCleanup: (() => void) | null = null;
+  let navCleanup: (() => void) | undefined;
 
   const initNav = () => {
-    // Clean up previous listeners before re-initializing
-    if (navCleanup) navCleanup();
-
+    navCleanup?.();
     const header = document.getElementById('nav-header');
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const mobileMenu = document.getElementById('mobile-menu');
+    const toggle = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    const research = header?.querySelector<HTMLDetailsElement>('.research-menu');
+    if (!header || !toggle || !menu || !research) return;
 
-    if (!header || !mobileMenuButton || !mobileMenu) return;
-
-    // Handle scroll
-    const handleScroll = () => {
-      const scrolled = window.scrollY > 50;
-      header.classList.toggle('scrolled', scrolled);
-    };
-
-    // Handle mobile menu toggle
-    const toggleMobileMenu = () => {
-      const isOpen = mobileMenu.classList.contains('open');
-
-      mobileMenu.classList.toggle('open');
-      mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
-      mobileMenu.setAttribute('aria-hidden', String(isOpen));
-
-      // Prevent body scroll when menu is open
-      document.body.style.overflow = isOpen ? '' : 'hidden';
-    };
-
-    // Close mobile menu on link click
-    const closeMobileMenu = () => {
-      mobileMenu.classList.remove('open');
-      mobileMenuButton.setAttribute('aria-expanded', 'false');
-      mobileMenu.setAttribute('aria-hidden', 'true');
+    const closeMenu = (restoreFocus = false) => {
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
+      if (restoreFocus) toggle.focus();
     };
+    closeMenu();
+    research.open = false;
 
-    // Close on escape key
-    const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-        closeMobileMenu();
-        mobileMenuButton.focus();
-      }
+    header.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+      const url = new URL(link.href);
+      const current = url.pathname === location.pathname && (!url.hash || url.hash === location.hash);
+      const ancestor = link.classList.contains('nav-link') && location.pathname.startsWith(`${url.pathname}/`);
+      if (current || ancestor) link.setAttribute('aria-current', current ? 'page' : 'location');
+      else link.removeAttribute('aria-current');
+    });
+    research.querySelector('summary')?.toggleAttribute('data-active', location.pathname.startsWith('/research'));
+
+    const toggleMenu = () => {
+      if (!menu.hidden) return closeMenu();
+      research.open = false;
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      menu.querySelector<HTMLAnchorElement>('a')?.focus();
     };
-
-    const openSearchPalette = () => {
-      if (mobileMenu.classList.contains('open')) {
-        closeMobileMenu();
+    const onLink = () => { closeMenu(); research.open = false; };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (!menu.hidden) closeMenu(true);
+        if (research.open) { research.open = false; research.querySelector('summary')?.focus(); }
       }
+      if (event.key !== 'Tab' || menu.hidden) return;
+      const focusable = [...header.querySelectorAll<HTMLElement>('a[href],button,summary')].filter(element => element.getClientRects().length);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    const outside = (event: PointerEvent) => {
+      if (!research.contains(event.target as Node)) research.open = false;
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onResize = () => { if (desktop.matches) closeMenu(); };
+
+    const openSearch = () => {
+      closeMenu();
+      research.open = false;
       document.dispatchEvent(new CustomEvent('open-command-palette', { bubbles: true }));
-      const focusSearchInput = () => {
-        (document.getElementById('cmd-input') as HTMLInputElement | null)?.focus();
-      };
-      focusSearchInput();
-      window.setTimeout(focusSearchInput, 0);
-      window.setTimeout(focusSearchInput, 100);
+      const focusInput = () => (document.getElementById('cmd-input') as HTMLInputElement | null)?.focus();
+      focusInput();
+      window.setTimeout(focusInput, 0);
+      window.setTimeout(focusInput, 100);
     };
-
     let searchOpenedFromPointer = false;
-
-    // Handle search button click - trigger command palette
-    const handleSearchClick = (event: Event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      if (searchOpenedFromPointer) return;
-      openSearchPalette();
-    };
-
-    const handleSearchPointerDown = (event: Event) => {
-      event.preventDefault();
-      event.stopPropagation();
+    const onSearchPointer = (event: Event) => {
+      event.preventDefault(); event.stopPropagation();
       searchOpenedFromPointer = true;
-      openSearchPalette();
-      window.setTimeout(() => {
-        searchOpenedFromPointer = false;
-      }, 0);
+      openSearch();
+      window.setTimeout(() => { searchOpenedFromPointer = false; }, 0);
     };
+    const onSearchClick = (event: Event) => {
+      event.preventDefault(); event.stopPropagation();
+      if (!searchOpenedFromPointer) openSearch();
+    };
+    const search = header.querySelector<HTMLButtonElement>('.nav-search-trigger');
+    const links = header.querySelectorAll('a');
+    toggle.addEventListener('click', toggleMenu);
+    links.forEach(link => link.addEventListener('click', onLink));
+    search?.addEventListener('pointerdown', onSearchPointer);
+    search?.addEventListener('click', onSearchClick);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', outside);
+    window.addEventListener('hashchange', initNav);
+    desktop.addEventListener('change', onResize);
 
-    // Event listeners
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    mobileMenuButton.addEventListener('click', toggleMobileMenu);
-    document.addEventListener('keydown', handleKeydown);
-
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-    mobileLinks.forEach((link) => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    const searchButtons = document.querySelectorAll('.nav-search-trigger');
-    searchButtons.forEach((button) => {
-      button.addEventListener('pointerdown', handleSearchPointerDown);
-      button.addEventListener('click', handleSearchClick);
-    });
-
-    // Initial check
-    handleScroll();
-
-    // Return cleanup function
     navCleanup = () => {
-      window.removeEventListener('scroll', handleScroll);
-      mobileMenuButton.removeEventListener('click', toggleMobileMenu);
-      document.removeEventListener('keydown', handleKeydown);
-      mobileLinks.forEach((link) => {
-        link.removeEventListener('click', closeMobileMenu);
-      });
-      searchButtons.forEach((button) => {
-        button.removeEventListener('pointerdown', handleSearchPointerDown);
-        button.removeEventListener('click', handleSearchClick);
-      });
+      toggle.removeEventListener('click', toggleMenu);
+      links.forEach(link => link.removeEventListener('click', onLink));
+      search?.removeEventListener('pointerdown', onSearchPointer);
+      search?.removeEventListener('click', onSearchClick);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', outside);
+      window.removeEventListener('hashchange', initNav);
+      desktop.removeEventListener('change', onResize);
     };
   };
-
-  // Run on load and after view transitions
   initNav();
   document.addEventListener('astro:after-swap', initNav);
 </script>
